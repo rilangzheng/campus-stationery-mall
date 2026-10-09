@@ -36,6 +36,10 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> missing(NoResourceFoundException ex) {
         return ResponseEntity.status(404).body(ErrorResponse.of("RESOURCE_NOT_FOUND", "资源不存在"));
     }
+    @ExceptionHandler(org.springframework.dao.PessimisticLockingFailureException.class)
+    ResponseEntity<ErrorResponse> lockConflict(Exception ex) {
+        return ResponseEntity.status(503).body(ErrorResponse.of("TRANSACTION_RETRY", "操作发生冲突，请重试"));
+    }
     @ExceptionHandler(Exception.class)
     ResponseEntity<ErrorResponse> unexpected(Exception ex) {
         log.error("服务请求处理失败", ex);

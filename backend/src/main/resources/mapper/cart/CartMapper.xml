@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- AI辅助：用户锁串行化本人购物车写入；所有读写都绑定当前用户，不接受外部userId。 -->
+<mapper namespace="com.campus.stationery.cart.mapper.CartMapper">
+  <resultMap id="cartRow" type="com.campus.stationery.cart.model.CartRow">
+    <id property="id" column="cart_id"/><result property="quantity" column="quantity"/><result property="updatedAt" column="cart_updated_at"/>
+    <association property="product" javaType="com.campus.stationery.catalog.model.Product">
+      <id property="id" column="id"/><result property="categoryId" column="category_id"/><result property="categoryName" column="category_name"/>
+      <result property="name" column="name"/><result property="specification" column="specification"/><result property="description" column="description"/>
+      <result property="imagePath" column="image_path"/><result property="price" column="price"/><result property="stock" column="stock"/>
+      <result property="status" column="status"/><result property="createdAt" column="created_at"/><result property="updatedAt" column="updated_at"/>
+    </association>
+  </resultMap>
+  <sql id="joinedCart">
+    SELECT ci.id AS cart_id,ci.quantity,ci.updated_at AS cart_updated_at,
+    <include refid="com.campus.stationery.catalog.mapper.ProductMapper.productColumns"/>
+    FROM cart_item ci JOIN product p ON p.id=ci.product_id JOIN category c ON c.id=p.category_id
+    WHERE ci.user_id=#{userId}
+  </sql>
+  <select id="lockUser" resultType="long">SELECT id FROM app_user WHERE id=#{userId} FOR UPDATE</select>
+  <select id="lockProduct" resultType="com.campus.stationery.catalog.model.Product">
+    SELECT <include refid="com.campus.stationery.catalog.mapper.ProductMapper.productColumns"/>
+    FROM product p JOIN category c ON c.id=p.category_id WHERE p.id=#{productId} FOR UPDATE
+  </select>
+  <select id="list" resultMap="cartRow"><include refid="joinedCart"/> ORDER BY ci.updated_at DESC,ci.id DESC</select>
+  <select id="findById" resultMap="cartRow"><include refid="joinedCart"/> AND ci.id=#{id}</select>
+  <select id="findByProduct" resultMap="cartRow"><include refid="joinedCart"/> AND ci.product_id=#{productId}</select>
+  <insert id="insert">INSERT INTO cart_item(user_id,product_id,quantity,created_at,updated_at) VALUES(#{userId},#{productId},#{quantity},#{now},#{now})</insert>
+  <update id="update">UPDATE cart_item SET quantity=#{quantity},updated_at=#{now} WHERE id=#{id} AND user_id=#{userId}</update>
+  <delete id="delete">DELETE FROM cart_item WHERE id=#{id} AND user_id=#{userId}</delete>
+</mapper>

@@ -29,7 +29,7 @@ public class ProductService {
         if (product == null) throw new BusinessException("RESOURCE_NOT_FOUND", "商品不存在或已下架", HttpStatus.NOT_FOUND);
         return response(product);
     }
-    private static ProductResponse response(Product p) {
+    public static ProductResponse response(Product p) {
         return new ProductResponse(p.getId().toString(), p.getCategoryId().toString(), p.getCategoryName(),
                 p.getName(), p.getSpecification(), p.getDescription(), p.getImagePath(),
                 p.getPrice().setScale(2).toPlainString(), p.getStock(), p.getStatus().name(),

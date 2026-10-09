@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 
 
-def verify_auth(base_url, checks, cleanup):
+def verify_auth(base_url, checks, cleanup, include_cart=False):
     cookies = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(cookies))
     username = "http_" + secrets.token_hex(5)
@@ -67,6 +67,20 @@ def verify_auth(base_url, checks, cleanup):
         call("pre-login CSRF is rejected", "POST", "/api/auth/logout", 403, {}, token)
         token = call("refresh CSRF after login", "GET", "/api/auth/csrf", 200)["token"]
         call("customer denied admin route", "GET", "/api/admin/products", 403)
+        if include_cart:
+            call("empty own cart", "GET", "/api/cart/items", 200, validate=lambda data: data["items"] == [])
+            item = call("add cart item", "POST", "/api/cart/items", 201, {"productId":"105","quantity":2}, token,
+                        lambda data: data["lineTotal"] == "25.00" and data["available"])
+            merged = call("merge same product", "POST", "/api/cart/items", 200, {"productId":"105","quantity":3}, token,
+                          lambda data: data["id"] == item["id"] and data["quantity"] == 5 and data["lineTotal"] == "62.50")
+            call("replace cart quantity", "PATCH", "/api/cart/items/" + merged["id"], 200, {"quantity":1}, token,
+                 lambda data: data["quantity"] == 1 and data["lineTotal"] == "12.50")
+            shortage = call("allow zero-stock product as unavailable", "POST", "/api/cart/items", 201, {"productId":"107","quantity":2}, token,
+                            lambda data: not data["available"] and data["unavailableReason"] is not None)
+            call("reject quantity above99", "POST", "/api/cart/items", 400, {"productId":"105","quantity":100}, token)
+            call("delete unavailable item", "DELETE", "/api/cart/items/" + shortage["id"], 204, token=token)
+            call("delete own item", "DELETE", "/api/cart/items/" + item["id"], 204, token=token)
+            call("cart empty after delete", "GET", "/api/cart/items", 200, validate=lambda data: data["items"] == [])
         replay_cookies = http.cookiejar.CookieJar()
         replay_cookies.set_cookie(copy.copy(session_cookie()))
         replay_client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(replay_cookies))

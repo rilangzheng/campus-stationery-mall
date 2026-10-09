@@ -4,6 +4,7 @@ Credentials are generated locally; this script never connects to existing servic
 prepare: start/init private databases. test: run Maven tests/package.
 verify: test/package and HTTP startup checks, then stop private MySQL.
 verify-auth: also verify account/Cookie/CSRF HTTP using the independent test database.
+verify-cart: also verify authenticated cart HTTP using the independent test database.
 run: run packaged backend in foreground. stop-db: stop only the private MySQL.
 """
 import argparse
@@ -34,7 +35,7 @@ def free_port():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["prepare", "test", "verify", "verify-auth", "run", "stop-db"])
+    parser.add_argument("command", choices=["prepare", "test", "verify", "verify-auth", "verify-cart", "run", "stop-db"])
     args = parser.parse_args()
     mysql = shutil.which("mysql")
     if not mysql:
@@ -150,14 +151,14 @@ def main():
                SPRING_PROFILES_ACTIVE="local")
     # The loopback-only configuration above is for local development, not deployment.
     jar = BACKEND / "target/stationery-backend-0.1.0-SNAPSHOT.jar"
-    if args.command in ("test", "verify", "verify-auth"):
+    if args.command in ("test", "verify", "verify-auth", "verify-cart"):
         maven = shutil.which("mvn")
         if not maven:
             raise RuntimeError("mvn not found")
         built = subprocess.run([maven, "-B", "-ntp", f"-Dmaven.repo.local={ROOT / '.local/maven-repository'}", "verify"],
                                cwd=BACKEND, env=env, creationflags=FLAGS)
         if built.returncode:
-            if args.command in ("verify", "verify-auth"):
+            if args.command in ("verify", "verify-auth", "verify-cart"):
                 stop_db()
             raise SystemExit(built.returncode)
     if args.command == "test":
@@ -172,13 +173,13 @@ def main():
             stop_db()
         return
 
-    if args.command == "verify-auth":
+    if args.command in ("verify-auth", "verify-cart"):
         env["DB_URL"] = env["TEST_DB_URL"]
     env["SERVER_PORT"] = str(free_port())
     with (ROOT / ".local/backend-startup.log").open("wb") as log:
         app = subprocess.Popen([shutil.which("java"), "-Dfile.encoding=UTF-8", "-jar", str(jar)],
                                cwd=BACKEND, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=FLAGS)
-    evidence = {"scope": "catalog, security and accounts" if args.command == "verify-auth" else "catalog and security", "checks": []}
+    evidence = {"scope": "catalog, security, accounts and cart" if args.command == "verify-cart" else "catalog, security and accounts" if args.command == "verify-auth" else "catalog and security", "checks": []}
     try:
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
@@ -216,10 +217,11 @@ def main():
                                        "response": body, "passed": passed})
             if not passed:
                 raise RuntimeError("Unexpected HTTP foundation result for " + path)
-        if args.command == "verify-auth":
+        if args.command in ("verify-auth", "verify-cart"):
             from verify_auth_http import verify_auth
             verify_auth(f"http://127.0.0.1:{env['SERVER_PORT']}", evidence["checks"],
-                        lambda username: checked_sql("DELETE FROM campus_stationery_test.app_user WHERE username='" + username + "';"))
+                        lambda username: checked_sql("DELETE FROM campus_stationery_test.cart_item WHERE user_id=(SELECT id FROM campus_stationery_test.app_user WHERE username='" + username + "'); DELETE FROM campus_stationery_test.app_user WHERE username='" + username + "';"),
+                        include_cart=args.command == "verify-cart")
             evidence["testAccountRemoved"] = True
         print(f"PASS: packaged startup and {len(evidence['checks']) - 1} runtime checks.", flush=True)
     finally:
@@ -227,7 +229,7 @@ def main():
         app.wait(timeout=20)
         stop_db()
         evidence["processesStopped"] = True
-        report = ROOT / ("docs/evidence/backend-auth.json" if args.command == "verify-auth" else "docs/evidence/backend-catalog.json")
+        report = ROOT / ("docs/evidence/backend-cart.json" if args.command == "verify-cart" else "docs/evidence/backend-auth.json" if args.command == "verify-auth" else "docs/evidence/backend-catalog.json")
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
 
