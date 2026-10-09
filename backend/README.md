@@ -1,0 +1,79 @@
+# 校园文具与学习用品商城后端
+
+当前阶段：已完成基础项目与三个公开分类/商品查询接口；账号登录、商品管理与交易模块尚未实现。[商品查询验证与阅读顺序](../docs/09-商品查询接口验证报告.md)。
+
+## 技术与阅读入口
+
+- JDK 17、Maven、Spring Boot 3.5.16、MyBatis Starter 3.0.5、MySQL 8。
+- [文件架构](../docs/07-后端文件架构.md)、[数据库设计](../docs/03-数据库设计.md)、[接口契约](../docs/04-接口文档.md)。
+- `StationeryApplication.java`负责启动；`application.yml`负责数据库与公共配置。
+- `SecurityConfig.java`控制公开读取、角色和CSRF；`ErrorResponse.java`定义错误JSON。
+- `DatabaseConnectionCheck.java`启动时执行SELECT 1，连接失败会使启动失败。
+- MyBatisConfig按@Mapper扫描接口，resources/mapper/catalog存放商品和分类XML；Controller → Service → Mapper → XML是查询阅读顺序。
+
+Spring Boot 3.5与JDK 17的要求见[官方系统要求](https://docs.spring.io/spring-boot/3.5/system-requirements.html)，MyBatis Starter 3.0.x支持Boot 3.2—3.5见[官方兼容说明](https://github.com/mybatis/spring-boot-starter)。两个固定版本已核对Maven Central可获取，不自动追随新版。
+
+## 推荐本地使用步骤
+
+以下命令从项目根目录`<PROJECT_ROOT>`执行，需要java、mvn、mysql可用，mysqld与mysql在同一安装目录。
+
+1. 构建、测试、验证启动（验证结束自动停止本次数据库与应用）：
+
+```powershell
+python tools/dev_backend.py verify
+```
+
+2. 启动已打包的后端，在当前终端持续运行：
+
+```powershell
+python tools/dev_backend.py run
+```
+
+看到“数据库连接验证成功”后说明数据库已实际连接。默认地址`http://127.0.0.1:18080`，Ctrl+C退出。GET /api/categories、/api/products及/api/products/105现在返回真实数据；尚无商城首页或登录功能。管理访问401是安全边界生效，不是已实现管理员功能。
+
+3. 如只需要准备数据库或执行测试：
+
+```powershell
+python tools/dev_backend.py prepare
+python tools/dev_backend.py test
+python tools/dev_backend.py stop-db
+```
+
+prepare/test结束后私有数据库会保留运行，stop-db只停止本项目实例，不删除数据。verify/run退出时停止私有数据库。首次使用会初始化数据，后续不会重导入商品覆盖库存。
+
+## 数据与密钥存放
+
+- `.local/mysql-dev/data/`：私有MySQL数据，只监听127.0.0.1随机端口，与现有服务分开。
+- `.local/mysql-dev/credentials.json`：首次生成的本地随机数据库凭据，禁止提交或截图公开。
+- `.local/maven-repository/`：项目依赖缓存。
+- `.local/backend-startup.log`：打包应用的启动验证日志。
+- `docs/evidence/backend-foundation.json`：历史初始化证据；`backend-catalog.json`为最新商品查询HTTP证据。
+
+开发库campus_stationery、测试库campus_stationery_test分别导入7张表、5分类和18商品。应用使用stationery_app，开发库只有SELECT/INSERT/UPDATE/DELETE权限，测试库允许测试所需DDL。root仅用于本地初始化和停止实例，不作为应用账户。
+
+本地JDBC允许loopback连接的公钥获取并关闭SSL，仅适用于本项目本地实例；上线时须另配数据库传输与凭据，不能照抄开发URL。
+
+## 手动使用自己的MySQL
+
+准备独立开发库和测试库并导入SQL，按`.env.example`设置环境变量。该模板不会自动加载。
+
+```powershell
+$env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/campus_stationery?connectionTimeZone=Asia/Shanghai'
+$env:DB_USERNAME = 'stationery_app'
+# 在当前终端配置DB_PASSWORD，不写进公开文档或命令历史。
+$env:SPRING_PROFILES_ACTIVE = 'local'
+Set-Location <PROJECT_ROOT>/backend
+mvn spring-boot:run
+```
+
+完整测试还必须配置TEST_DB_URL、TEST_DB_USERNAME、TEST_DB_PASSWORD；缺失时真实数据库测试会失败，不跳过或改用H2。推荐辅助脚本自动传入环境变量，避免手工接触密码。
+
+## 已有测试的含义
+
+- FoundationWebTest：6项，公开读取、401 JSON、顾客拒绝管理、未知入口拒绝、CSRF拒绝/允许。
+- JsonContractTest：3项，拒绝未知字段、浮点数转整数和字符串转整数。
+- DatabaseBootstrapTest：1项，在真实MySQL测试库确认数据库、分类和商品记录。
+- CatalogIntegrationTest：27项，真实MySQL查询、分页、分类搜索、金额/时区、非法参数、特殊字符和下架隐藏。
+- verify额外启动打包JAR，验证开发库连接以及10个实际HTTP商品/安全响应；共37项自动测试和11项运行检查。
+
+Web测试中的ProbeController及模拟用户仅位于测试源码，不进入生产JAR，不等于已完成商品或登录模块。

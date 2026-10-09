@@ -1,0 +1,421 @@
+{
+  "scope": "public catalog and security HTTP checks; no auth/checkout implementation",
+  "checks": [
+    {
+      "name": "packaged application connects to development MySQL",
+      "passed": true
+    },
+    {
+      "path": "/api/categories",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "items": [
+          {
+            "id": "1",
+            "name": "书写用品",
+            "sortOrder": 10,
+            "createdAt": "2026-10-09T10:00:00+08:00",
+            "updatedAt": "2026-10-09T10:00:00+08:00"
+          },
+          {
+            "id": "2",
+            "name": "纸品本册",
+            "sortOrder": 20,
+            "createdAt": "2026-10-09T10:00:00+08:00",
+            "updatedAt": "2026-10-09T10:00:00+08:00"
+          },
+          {
+            "id": "3",
+            "name": "文件收纳",
+            "sortOrder": 30,
+            "createdAt": "2026-10-09T10:00:00+08:00",
+            "updatedAt": "2026-10-09T10:00:00+08:00"
+          },
+          {
+            "id": "4",
+            "name": "绘图工具",
+            "sortOrder": 40,
+            "createdAt": "2026-10-09T10:00:00+08:00",
+            "updatedAt": "2026-10-09T10:00:00+08:00"
+          },
+          {
+            "id": "5",
+            "name": "其他学习用品",
+            "sortOrder": 50,
+            "createdAt": "2026-10-09T10:00:00+08:00",
+            "updatedAt": "2026-10-09T10:00:00+08:00"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "items": [
+          {
+            "id": "117",
+            "categoryId": "5",
+            "categoryName": "其他学习用品",
+            "name": "书签套装",
+            "specification": "纸质/6张",
+            "description": "用于课程书籍阅读定位。",
+            "imagePath": null,
+            "price": "3.00",
+            "stock": 70,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:17:00+08:00",
+            "updatedAt": "2026-10-09T10:17:00+08:00"
+          },
+          {
+            "id": "116",
+            "categoryId": "5",
+            "categoryName": "其他学习用品",
+            "name": "笔袋",
+            "specification": "灰色/拉链款",
+            "description": "用于收纳随身书写工具。",
+            "imagePath": null,
+            "price": "22.00",
+            "stock": 20,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:16:00+08:00",
+            "updatedAt": "2026-10-09T10:16:00+08:00"
+          },
+          {
+            "id": "115",
+            "categoryId": "4",
+            "categoryName": "绘图工具",
+            "name": "三角尺套装",
+            "specification": "30°/60°与45°/两件套",
+            "description": "用于课程制图练习。",
+            "imagePath": null,
+            "price": "9.90",
+            "stock": 28,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:15:00+08:00",
+            "updatedAt": "2026-10-09T10:15:00+08:00"
+          },
+          {
+            "id": "114",
+            "categoryId": "4",
+            "categoryName": "绘图工具",
+            "name": "学生圆规",
+            "specification": "金属/单套",
+            "description": "仅剩一件，用于后续并发购买和库存恢复测试。",
+            "imagePath": null,
+            "price": "16.00",
+            "stock": 1,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:14:00+08:00",
+            "updatedAt": "2026-10-09T10:14:00+08:00"
+          },
+          {
+            "id": "113",
+            "categoryId": "4",
+            "categoryName": "绘图工具",
+            "name": "绘图直尺",
+            "specification": "透明/30cm",
+            "description": "用于几何和工程绘图。",
+            "imagePath": null,
+            "price": "4.50",
+            "stock": 50,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:13:00+08:00",
+            "updatedAt": "2026-10-09T10:13:00+08:00"
+          },
+          {
+            "id": "112",
+            "categoryId": "3",
+            "categoryName": "文件收纳",
+            "name": "桌面文件架",
+            "specification": "三层/蓝色",
+            "description": "用于宿舍书桌资料收纳。",
+            "imagePath": null,
+            "price": "29.90",
+            "stock": 12,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:12:00+08:00",
+            "updatedAt": "2026-10-09T10:12:00+08:00"
+          },
+          {
+            "id": "111",
+            "categoryId": "3",
+            "categoryName": "文件收纳",
+            "name": "长尾夹",
+            "specification": "19mm/12个装",
+            "description": "夹取作业和打印资料。",
+            "imagePath": null,
+            "price": "8.50",
+            "stock": 45,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:11:00+08:00",
+            "updatedAt": "2026-10-09T10:11:00+08:00"
+          },
+          {
+            "id": "110",
+            "categoryId": "3",
+            "categoryName": "文件收纳",
+            "name": "资料册",
+            "specification": "A4/40页",
+            "description": "用于分类整理课程资料。",
+            "imagePath": null,
+            "price": "15.80",
+            "stock": 35,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:10:00+08:00",
+            "updatedAt": "2026-10-09T10:10:00+08:00"
+          },
+          {
+            "id": "109",
+            "categoryId": "3",
+            "categoryName": "文件收纳",
+            "name": "透明文件袋",
+            "specification": "A4/按扣/单个",
+            "description": "用于收纳实验讲义和课程资料。",
+            "imagePath": null,
+            "price": "2.50",
+            "stock": 100,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:09:00+08:00",
+            "updatedAt": "2026-10-09T10:09:00+08:00"
+          },
+          {
+            "id": "108",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "活页替芯",
+            "specification": "A5/横线/50张",
+            "description": "用于活页本补充纸张。",
+            "imagePath": null,
+            "price": "7.90",
+            "stock": 40,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:08:00+08:00",
+            "updatedAt": "2026-10-09T10:08:00+08:00"
+          }
+        ],
+        "total": 16,
+        "page": 1,
+        "size": 10
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products?page=2",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "items": [
+          {
+            "id": "107",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "彩色便利贴",
+            "specification": "76mm×76mm/100张",
+            "description": "缺货演示商品：仍可浏览，但下单时应提示库存不足。",
+            "imagePath": null,
+            "price": "6.00",
+            "stock": 0,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:07:00+08:00",
+            "updatedAt": "2026-10-09T10:07:00+08:00"
+          },
+          {
+            "id": "106",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "校园横线笔记本",
+            "specification": "A4/100页",
+            "description": "适合整理大幅笔记，规格与A5版本不同。",
+            "imagePath": null,
+            "price": "18.90",
+            "stock": 24,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:06:00+08:00",
+            "updatedAt": "2026-10-09T10:06:00+08:00"
+          },
+          {
+            "id": "105",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "校园横线笔记本",
+            "specification": "A5/80页",
+            "description": "课堂笔记用本；与A4规格同名，用于测试按ID区分商品。",
+            "imagePath": null,
+            "price": "12.50",
+            "stock": 30,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:05:00+08:00",
+            "updatedAt": "2026-10-09T10:05:00+08:00"
+          },
+          {
+            "id": "103",
+            "categoryId": "1",
+            "categoryName": "书写用品",
+            "name": "绘图橡皮",
+            "specification": "白色/单块",
+            "description": "适合铅笔书写擦除。",
+            "imagePath": null,
+            "price": "2.00",
+            "stock": 80,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:03:00+08:00",
+            "updatedAt": "2026-10-09T10:03:00+08:00"
+          },
+          {
+            "id": "102",
+            "categoryId": "1",
+            "categoryName": "书写用品",
+            "name": "荧光标记笔",
+            "specification": "黄色/单支",
+            "description": "用于标记课本重点，演示关键词搜索。",
+            "imagePath": null,
+            "price": "5.80",
+            "stock": 60,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:02:00+08:00",
+            "updatedAt": "2026-10-09T10:02:00+08:00"
+          },
+          {
+            "id": "101",
+            "categoryId": "1",
+            "categoryName": "书写用品",
+            "name": "按动中性笔",
+            "specification": "黑色/0.5mm/单支",
+            "description": "适合课堂笔记和日常书写；商品仅用于课程演示。",
+            "imagePath": null,
+            "price": "3.50",
+            "stock": 120,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:01:00+08:00",
+            "updatedAt": "2026-10-09T10:01:00+08:00"
+          }
+        ],
+        "total": 16,
+        "page": 2,
+        "size": 10
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products?keyword=%E6%A8%AA%E7%BA%BF%E7%AC%94%E8%AE%B0%E6%9C%AC&categoryId=2",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "items": [
+          {
+            "id": "106",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "校园横线笔记本",
+            "specification": "A4/100页",
+            "description": "适合整理大幅笔记，规格与A5版本不同。",
+            "imagePath": null,
+            "price": "18.90",
+            "stock": 24,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:06:00+08:00",
+            "updatedAt": "2026-10-09T10:06:00+08:00"
+          },
+          {
+            "id": "105",
+            "categoryId": "2",
+            "categoryName": "纸品本册",
+            "name": "校园横线笔记本",
+            "specification": "A5/80页",
+            "description": "课堂笔记用本；与A4规格同名，用于测试按ID区分商品。",
+            "imagePath": null,
+            "price": "12.50",
+            "stock": 30,
+            "status": "ON_SALE",
+            "createdAt": "2026-10-09T10:05:00+08:00",
+            "updatedAt": "2026-10-09T10:05:00+08:00"
+          }
+        ],
+        "total": 2,
+        "page": 1,
+        "size": 10
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "id": "105",
+        "categoryId": "2",
+        "categoryName": "纸品本册",
+        "name": "校园横线笔记本",
+        "specification": "A5/80页",
+        "description": "课堂笔记用本；与A4规格同名，用于测试按ID区分商品。",
+        "imagePath": null,
+        "price": "12.50",
+        "stock": 30,
+        "status": "ON_SALE",
+        "createdAt": "2026-10-09T10:05:00+08:00",
+        "updatedAt": "2026-10-09T10:05:00+08:00"
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products/104",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "response": {
+        "code": "RESOURCE_NOT_FOUND",
+        "message": "商品不存在或已下架",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products/0",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "id参数不合法",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/products?size=51",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "size参数不合法",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/admin/products",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "code": "UNAUTHENTICATED",
+        "message": "请先登录",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/unplanned",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "code": "UNAUTHENTICATED",
+        "message": "请先登录",
+        "fieldErrors": {}
+      },
+      "passed": true
+    }
+  ],
+  "processesStopped": true
+}

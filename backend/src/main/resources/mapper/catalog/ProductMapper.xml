@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- AI辅助初稿：COUNT和列表共享同一WHERE；显式!转义使%和_按字面搜索。 -->
+<mapper namespace="com.campus.stationery.catalog.mapper.ProductMapper">
+    <sql id="listedFilters">
+        WHERE p.status = 'ON_SALE'
+        <if test="categoryId != null">AND p.category_id = #{categoryId}</if>
+        <if test="pattern != null">
+            AND (p.name LIKE #{pattern} ESCAPE '!' OR p.specification LIKE #{pattern} ESCAPE '!')
+        </if>
+    </sql>
+    <sql id="productColumns">
+        p.id, p.category_id, c.name AS category_name, p.name, p.specification, p.description,
+        p.image_path, p.price, p.stock, p.status, p.created_at, p.updated_at
+    </sql>
+    <select id="countListed" resultType="long">
+        SELECT COUNT(*) FROM product p <include refid="listedFilters"/>
+    </select>
+    <select id="findListed" resultType="com.campus.stationery.catalog.model.Product">
+        SELECT <include refid="productColumns"/> FROM product p
+        JOIN category c ON c.id = p.category_id
+        <include refid="listedFilters"/>
+        ORDER BY p.created_at DESC, p.id DESC LIMIT #{size} OFFSET #{offset}
+    </select>
+    <select id="findListedById" resultType="com.campus.stationery.catalog.model.Product">
+        SELECT <include refid="productColumns"/> FROM product p
+        JOIN category c ON c.id = p.category_id
+        WHERE p.id = #{id} AND p.status = 'ON_SALE'
+    </select>
+</mapper>

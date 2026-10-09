@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- AI辅助初稿：分类排序稳定，created_at由全局下划线映射转换。 -->
+<mapper namespace="com.campus.stationery.catalog.mapper.CategoryMapper">
+    <select id="findAll" resultType="com.campus.stationery.catalog.model.Category">
+        SELECT id, name, sort_order, created_at, updated_at
+        FROM category ORDER BY sort_order ASC, id ASC
+    </select>
+</mapper>
