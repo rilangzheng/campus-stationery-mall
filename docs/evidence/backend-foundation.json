@@ -1,0 +1,43 @@
+{
+  "scope": "backend foundation; no catalog/auth business implementation",
+  "checks": [
+    {
+      "name": "packaged application connects to development MySQL",
+      "passed": true
+    },
+    {
+      "path": "/api/products",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "response": {
+        "code": "RESOURCE_NOT_FOUND",
+        "message": "资源不存在",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/admin/products",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "code": "UNAUTHENTICATED",
+        "message": "请先登录",
+        "fieldErrors": {}
+      },
+      "passed": true
+    },
+    {
+      "path": "/api/unplanned",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "response": {
+        "code": "UNAUTHENTICATED",
+        "message": "请先登录",
+        "fieldErrors": {}
+      },
+      "passed": true
+    }
+  ],
+  "processesStopped": true
+}
