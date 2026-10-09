@@ -1,5 +1,20 @@
+<script setup>
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { auth } from './stores/auth.js'
+const router=useRouter(), logoutError=ref('')
+async function logout() {
+  logoutError.value=''
+  try {await auth.logout();await router.replace('/products')}
+  catch(e) {logoutError.value=e.code==='CSRF_INVALID'?'请求校验已刷新，请再次点击退出。':e.message}
+}
+function refreshIdentity() {auth.initialize()}
+onMounted(()=>{auth.initialize();window.addEventListener('focus',refreshIdentity)})
+onBeforeUnmount(()=>window.removeEventListener('focus',refreshIdentity))
+</script>
 <template>
-  <header class="site-header"><div class="shell header-inner"><RouterLink class="brand" to="/products"><span class="brand-mark">青</span><span>青禾<span class="brand-sub">校园文具与学习用品商城</span></span></RouterLink><span class="header-note">为每一次认真学习准备</span></div></header>
+  <header class="site-header"><div class="shell header-inner"><RouterLink class="brand" to="/products"><span class="brand-mark">青</span><span>青禾<span class="brand-sub">校园文具与学习用品商城</span></span></RouterLink><nav class="account-nav" aria-label="账户"><span v-if="auth.state.loading" role="status">正在恢复登录状态…</span><template v-else-if="auth.state.user"><span>你好，{{ auth.state.user.username }}<small class="role-label">{{ auth.state.user.role==='ADMIN'?'管理员':'顾客' }}</small></span><button :disabled="auth.state.pending" @click="logout">{{ auth.state.pending?'处理中…':'退出登录' }}</button></template><template v-else-if="!auth.state.error"><RouterLink to="/login">登录</RouterLink><RouterLink class="register-link" to="/register">注册</RouterLink></template><button v-else @click="refreshIdentity">刷新登录状态</button></nav></div></header>
+  <div v-if="auth.state.error || logoutError" class="shell auth-warning" role="alert">{{ logoutError || auth.state.error }} <button class="text-button" @click="refreshIdentity">刷新登录状态</button></div>
   <main class="shell"><RouterView /></main>
   <footer class="shell">青禾校园商城 · 网络架构设计开发课程项目</footer>
 </template>
