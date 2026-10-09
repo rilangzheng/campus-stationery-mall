@@ -1,0 +1,624 @@
+{
+  "runId": "20261009-204358-31072d",
+  "instance": "private mysqld; no existing service used",
+  "port": 50812,
+  "database": "campus_stationery_test",
+  "results": [
+    {
+      "name": "seven expected tables",
+      "passed": true,
+      "detail": [
+        "app_user",
+        "cart_item",
+        "category",
+        "email_notification",
+        "order_item",
+        "orders",
+        "product"
+      ]
+    },
+    {
+      "name": "all declared CHECK constraints enforced",
+      "passed": true,
+      "detail": {
+        "count": 15,
+        "rows": [
+          "ck_user_role\tYES",
+          "ck_cart_quantity\tYES",
+          "ck_category_sort\tYES",
+          "ck_notification_type\tYES",
+          "ck_notification_status\tYES",
+          "ck_notification_attempts\tYES",
+          "ck_item_quantity\tYES",
+          "ck_item_price\tYES",
+          "ck_item_total\tYES",
+          "ck_order_amount\tYES",
+          "ck_order_status\tYES",
+          "ck_order_state_fields\tYES",
+          "ck_product_price\tYES",
+          "ck_product_stock\tYES",
+          "ck_product_status\tYES"
+        ]
+      }
+    },
+    {
+      "name": "seven restrictive foreign keys",
+      "passed": true,
+      "detail": "7"
+    },
+    {
+      "name": "declared unique and query indexes exist",
+      "passed": true,
+      "detail": [
+        "idx_cart_product",
+        "idx_item_product",
+        "idx_notification_due",
+        "idx_notification_processing",
+        "idx_order_created",
+        "idx_order_paid",
+        "idx_order_status_created",
+        "idx_order_user_created",
+        "idx_product_category_status",
+        "idx_product_created",
+        "uk_cart_user_product",
+        "uk_category_name",
+        "uk_item_order_product",
+        "uk_notification_order_type",
+        "uk_order_no",
+        "uk_order_user_request",
+        "uk_user_email",
+        "uk_user_username"
+      ]
+    },
+    {
+      "name": "valid fixture data and Chinese roundtrip",
+      "passed": true,
+      "detail": "seven tables accept valid values"
+    },
+    {
+      "name": "duplicate username",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry 'student01' for key 'app_user.uk_user_username'"
+      }
+    },
+    {
+      "name": "duplicate email",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry 'student01@example.com' for key 'app_user.uk_user_email'"
+      }
+    },
+    {
+      "name": "invalid role",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_user_role' is violated."
+      }
+    },
+    {
+      "name": "enum values are case sensitive",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_user_role' is violated."
+      }
+    },
+    {
+      "name": "missing required username",
+      "passed": true,
+      "detail": {
+        "expectedError": 1048,
+        "actualError": 1048,
+        "message": "ERROR 1048 (23000) at line 3: Column 'username' cannot be null"
+      }
+    },
+    {
+      "name": "negative category sort",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_category_sort' is violated."
+      }
+    },
+    {
+      "name": "category sort upper limit",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_category_sort' is violated."
+      }
+    },
+    {
+      "name": "duplicate category",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry '纸品本册' for key 'category.uk_category_name'"
+      }
+    },
+    {
+      "name": "product category must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`product`, CONSTRAINT `fk_product_category` FOREIGN KEY (`category_id`) REFERENCES `category` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "category with product cannot be deleted",
+      "passed": true,
+      "detail": {
+        "expectedError": 1451,
+        "actualError": 1451,
+        "message": "ERROR 1451 (23000) at line 3: Cannot delete or update a parent row: a foreign key constraint fails (`campus_stationery_test`.`product`, CONSTRAINT `fk_product_category` FOREIGN KEY (`category_id`) REFERENCES `category` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "negative stock",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_product_stock' is violated."
+      }
+    },
+    {
+      "name": "stock upper limit",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_product_stock' is violated."
+      }
+    },
+    {
+      "name": "zero price",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_product_price' is violated."
+      }
+    },
+    {
+      "name": "negative price",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_product_price' is violated."
+      }
+    },
+    {
+      "name": "invalid product state",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_product_status' is violated."
+      }
+    },
+    {
+      "name": "price overflow rejected in strict mode",
+      "passed": true,
+      "detail": {
+        "expectedError": 1264,
+        "actualError": 1264,
+        "message": "ERROR 1264 (22003) at line 3: Out of range value for column 'price' at row 1"
+      }
+    },
+    {
+      "name": "cart unique user and product",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry '1-101' for key 'cart_item.uk_cart_user_product'"
+      }
+    },
+    {
+      "name": "cart user must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`cart_item`, CONSTRAINT `fk_cart_user` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "cart product must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`cart_item`, CONSTRAINT `fk_cart_product` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "cart quantity 0",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_cart_quantity' is violated."
+      }
+    },
+    {
+      "name": "cart quantity -1",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_cart_quantity' is violated."
+      }
+    },
+    {
+      "name": "cart quantity 100",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_cart_quantity' is violated."
+      }
+    },
+    {
+      "name": "order customer must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`orders`, CONSTRAINT `fk_order_user` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "customer with order cannot be deleted",
+      "passed": true,
+      "detail": {
+        "expectedError": 1451,
+        "actualError": 1451,
+        "message": "ERROR 1451 (23000) at line 3: Cannot delete or update a parent row: a foreign key constraint fails (`campus_stationery_test`.`cart_item`, CONSTRAINT `fk_cart_user` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "order amount positive",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_amount' is violated."
+      }
+    },
+    {
+      "name": "invalid order state",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "paid requires method and time",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "NULL method cannot bypass CHECK",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "pending cannot contain payment",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "cancelled requires time",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "cancelled cannot be paid",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "shipped requires shipment time",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "completed requires completion time",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "real payment not accepted",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_order_state_fields' is violated."
+      }
+    },
+    {
+      "name": "duplicate order number",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry 'ab52b7b42a0d4461a3ff52e69f4e8823' for key 'orders.uk_order_no'"
+      }
+    },
+    {
+      "name": "duplicate per-user request key",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry '1-f4102a0e-7f1a-4ab7-b038-0f69afda91cb' for key 'orders.uk_order_user_request'"
+      }
+    },
+    {
+      "name": "item order must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`order_item`, CONSTRAINT `fk_item_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "item product must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`order_item`, CONSTRAINT `fk_item_product` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "duplicate order item product",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry '1001-101' for key 'order_item.uk_item_order_product'"
+      }
+    },
+    {
+      "name": "item quantity zero",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_item_quantity' is violated."
+      }
+    },
+    {
+      "name": "item quantity upper limit",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_item_quantity' is violated."
+      }
+    },
+    {
+      "name": "item price positive",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_item_price' is violated."
+      }
+    },
+    {
+      "name": "item total must match",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_item_total' is violated."
+      }
+    },
+    {
+      "name": "referenced product cannot be deleted",
+      "passed": true,
+      "detail": {
+        "expectedError": 1451,
+        "actualError": 1451,
+        "message": "ERROR 1451 (23000) at line 3: Cannot delete or update a parent row: a foreign key constraint fails (`campus_stationery_test`.`cart_item`, CONSTRAINT `fk_cart_product` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "order with details cannot be deleted",
+      "passed": true,
+      "detail": {
+        "expectedError": 1451,
+        "actualError": 1451,
+        "message": "ERROR 1451 (23000) at line 3: Cannot delete or update a parent row: a foreign key constraint fails (`campus_stationery_test`.`order_item`, CONSTRAINT `fk_item_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "notification order must exist",
+      "passed": true,
+      "detail": {
+        "expectedError": 1452,
+        "actualError": 1452,
+        "message": "ERROR 1452 (23000) at line 3: Cannot add or update a child row: a foreign key constraint fails (`campus_stationery_test`.`email_notification`, CONSTRAINT `fk_notification_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT)"
+      }
+    },
+    {
+      "name": "unique shipment task",
+      "passed": true,
+      "detail": {
+        "expectedError": 1062,
+        "actualError": 1062,
+        "message": "ERROR 1062 (23000) at line 3: Duplicate entry '1001-SHIPMENT' for key 'email_notification.uk_notification_order_type'"
+      }
+    },
+    {
+      "name": "notification invalid type",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_notification_type' is violated."
+      }
+    },
+    {
+      "name": "notification invalid state",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_notification_status' is violated."
+      }
+    },
+    {
+      "name": "notification negative attempts",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_notification_attempts' is violated."
+      }
+    },
+    {
+      "name": "notification attempt limit",
+      "passed": true,
+      "detail": {
+        "expectedError": 3819,
+        "actualError": 3819,
+        "message": "ERROR 3819 (HY000) at line 3: Check constraint 'ck_notification_attempts' is violated."
+      }
+    },
+    {
+      "name": "valid order combination PAID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "valid order combination SHIPPED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "valid order combination COMPLETED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "valid order combination CANCELLED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "constraint failure rolls back earlier writes on disconnect",
+      "passed": true,
+      "detail": "mysql batch stopped on error; connection closure rolled back transaction"
+    },
+    {
+      "name": "existing order snapshot unchanged",
+      "passed": true,
+      "detail": "校园横线笔记本\t12.50"
+    },
+    {
+      "name": "two connections compete for one stock unit",
+      "passed": true,
+      "detail": {
+        "affectedRows": [
+          "0",
+          "1"
+        ],
+        "scope": "conditional SQL update, not application checkout"
+      }
+    }
+  ],
+  "mysqlVersion": "8.0.46",
+  "constraints": [
+    "app_user\tck_user_role\tCHECK",
+    "app_user\tPRIMARY\tPRIMARY KEY",
+    "app_user\tuk_user_email\tUNIQUE",
+    "app_user\tuk_user_username\tUNIQUE",
+    "cart_item\tck_cart_quantity\tCHECK",
+    "cart_item\tfk_cart_product\tFOREIGN KEY",
+    "cart_item\tfk_cart_user\tFOREIGN KEY",
+    "cart_item\tPRIMARY\tPRIMARY KEY",
+    "cart_item\tuk_cart_user_product\tUNIQUE",
+    "category\tck_category_sort\tCHECK",
+    "category\tPRIMARY\tPRIMARY KEY",
+    "category\tuk_category_name\tUNIQUE",
+    "email_notification\tck_notification_attempts\tCHECK",
+    "email_notification\tck_notification_status\tCHECK",
+    "email_notification\tck_notification_type\tCHECK",
+    "email_notification\tfk_notification_order\tFOREIGN KEY",
+    "email_notification\tPRIMARY\tPRIMARY KEY",
+    "email_notification\tuk_notification_order_type\tUNIQUE",
+    "order_item\tck_item_price\tCHECK",
+    "order_item\tck_item_quantity\tCHECK",
+    "order_item\tck_item_total\tCHECK",
+    "order_item\tfk_item_order\tFOREIGN KEY",
+    "order_item\tfk_item_product\tFOREIGN KEY",
+    "order_item\tPRIMARY\tPRIMARY KEY",
+    "order_item\tuk_item_order_product\tUNIQUE",
+    "orders\tck_order_amount\tCHECK",
+    "orders\tck_order_state_fields\tCHECK",
+    "orders\tck_order_status\tCHECK",
+    "orders\tfk_order_user\tFOREIGN KEY",
+    "orders\tPRIMARY\tPRIMARY KEY",
+    "orders\tuk_order_no\tUNIQUE",
+    "orders\tuk_order_user_request\tUNIQUE",
+    "product\tck_product_price\tCHECK",
+    "product\tck_product_status\tCHECK",
+    "product\tck_product_stock\tCHECK",
+    "product\tfk_product_category\tFOREIGN KEY",
+    "product\tPRIMARY\tPRIMARY KEY"
+  ],
+  "scope": "Real MySQL DDL/constraints and selected SQL transaction demonstrations; no backend, email or HTTP verification.",
+  "shutdown": "private server stopped",
+  "passed": 63,
+  "failed": 0,
+  "success": true
+}
