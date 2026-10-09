@@ -15,6 +15,7 @@ onBeforeUnmount(()=>window.removeEventListener('focus',refreshIdentity))
 <template>
   <header class="site-header"><div class="shell header-inner"><RouterLink class="brand" to="/products"><span class="brand-mark">青</span><span>青禾<span class="brand-sub">校园文具与学习用品商城</span></span></RouterLink><nav class="account-nav" aria-label="账户"><span v-if="auth.state.loading" role="status">正在恢复登录状态…</span><template v-else-if="auth.state.user"><span>你好，{{ auth.state.user.username }}<small class="role-label">{{ auth.state.user.role==='ADMIN'?'管理员':'顾客' }}</small></span><button :disabled="auth.state.pending" @click="logout">{{ auth.state.pending?'处理中…':'退出登录' }}</button></template><template v-else-if="!auth.state.error"><RouterLink to="/login">登录</RouterLink><RouterLink class="register-link" to="/register">注册</RouterLink></template><button v-else @click="refreshIdentity">刷新登录状态</button></nav></div></header>
   <div v-if="auth.state.error || logoutError" class="shell auth-warning" role="alert">{{ logoutError || auth.state.error }} <button class="text-button" @click="refreshIdentity">刷新登录状态</button></div>
+  <nav class="shell shop-nav" aria-label="商城导航"><RouterLink to="/products">商品目录</RouterLink><RouterLink v-if="!auth.state.user || auth.state.user.role==='CUSTOMER'" to="/cart">我的购物车</RouterLink></nav>
   <main class="shell"><RouterView /></main>
   <footer class="shell">青禾校园商城 · 网络架构设计开发课程项目</footer>
 </template>

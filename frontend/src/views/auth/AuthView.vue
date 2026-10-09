@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { auth } from '../../stores/auth.js'
 import { validateAccount } from './validation.js'
+import {safeNext} from './navigation.js'
 const route = useRoute(), router = useRouter()
 const registering = computed(()=>route.path === '/register')
 const form = reactive({username:'',email:'',password:'',confirmPassword:''})
@@ -16,10 +17,10 @@ async function submit() {
     if (registering.value) {
       await auth.register({username:form.username.trim(),email:form.email.trim(),password:form.password})
       form.password='';form.confirmPassword=''
-      await router.replace({path:'/login',query:{registered:'1'}})
+      await router.replace({path:'/login',query:{registered:'1',next:safeNext(route.query.next)}})
     } else {
       await auth.login({username:form.username.trim(),password:form.password})
-      form.password='';await router.replace('/products')
+      form.password='';await router.replace(safeNext(route.query.next))
     }
   } catch(e) {
     message.value = e.code === 'CSRF_INVALID' ? '请求校验已刷新，请再次提交。' : e.message
@@ -43,7 +44,7 @@ async function submit() {
       <label for="password">密码</label><input id="password" v-model="form.password" type="password" :autocomplete="registering?'new-password':'current-password'" maxlength="64" :aria-invalid="!!errors.password" aria-describedby="password-help password-error"><small id="password-help" class="field-help">8至64位字母、数字或符号，不含空格。</small><small id="password-error" class="field-error">{{ errors.password }}</small>
       <template v-if="registering"><label for="confirm-password">确认密码</label><input id="confirm-password" v-model="form.confirmPassword" type="password" autocomplete="new-password" maxlength="64" :aria-invalid="!!errors.confirmPassword" aria-describedby="confirm-error"><small id="confirm-error" class="field-error">{{ errors.confirmPassword }}</small></template>
       <button class="auth-submit" type="submit" :disabled="busy">{{ busy ? '处理中…' : registering ? '注册账号' : '登录' }}</button>
-      <p class="auth-switch">{{ registering ? '已有账号？' : '还没有账号？' }} <RouterLink :to="registering?'/login':'/register'">{{ registering?'前往登录':'创建账号' }}</RouterLink></p>
+      <p class="auth-switch">{{ registering ? '已有账号？' : '还没有账号？' }} <RouterLink :to="{path:registering?'/login':'/register',query:{next:safeNext(route.query.next)}}">{{ registering?'前往登录':'创建账号' }}</RouterLink></p>
     </form>
   </section>
 </template>

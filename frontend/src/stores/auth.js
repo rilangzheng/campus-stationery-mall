@@ -23,15 +23,16 @@ export function createAuthStore(send = request) {
     try {await refreshCsrf()}
     catch {state.error = '会话已更新，但请求校验加载失败，请点击刷新登录状态。'}
   }
-  async function write(path, body) {
+  async function write(path, body, method = 'POST') {
     if (initializing) await initializing
     if (state.pending) throw new Error('请求正在处理中，请稍候。')
     state.pending = true; state.error = ''
     try {
       if (!token) await refreshCsrf()
-      return await send(path,{method:'POST',body,token})
+      return await send(path,{method,body,token})
     } catch(e) {
       if (e.code === 'CSRF_INVALID') {try {await refreshCsrf()} catch {token = ''}}
+      if (e.status === 401 && !path.startsWith('/api/auth/')) state.user = null
       throw e // 不自动重放注册/登录/退出请求
     } finally {state.pending = false}
   }
@@ -45,6 +46,6 @@ export function createAuthStore(send = request) {
     catch(e) {if (e.status !== 401) throw e}
     state.user = null; await refreshAfterChange()
   }
-  return {state:readonly(state), initialize, register, login, logout}
+  return {state:readonly(state), initialize, register, login, logout, mutate:write}
 }
 export const auth = createAuthStore()
