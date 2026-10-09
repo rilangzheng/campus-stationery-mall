@@ -1,0 +1,79 @@
+"""AI辅助：Cookie/CSRF真实HTTP验证，账户仅写独立测试库并在finally删除。
+
+由 dev_backend.py verify-auth 调用。不保存密码、Cookie或token到验证证据。
+"""
+import http.cookiejar
+import copy
+import json
+import secrets
+import urllib.error
+import urllib.request
+
+
+def verify_auth(base_url, checks, cleanup):
+    cookies = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(cookies))
+    username = "http_" + secrets.token_hex(5)
+    password = secrets.token_urlsafe(18)
+    account = {"username": username, "email": username + "@example.com", "password": password}
+
+    def call(name, method, path, expected, body=None, token=None, validate=lambda data: True, client=opener):
+        headers = {"Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        if token:
+            headers["X-CSRF-TOKEN"] = token
+        request = urllib.request.Request(base_url + path, method=method, headers=headers,
+                                         data=None if body is None else json.dumps(body).encode("utf-8"))
+        try:
+            response = client.open(request, timeout=10)
+        except urllib.error.HTTPError as error:
+            response = error
+        raw = response.read()
+        data = json.loads(raw) if raw else None
+        passed = response.code == expected and validate(data)
+        checks.append({"name": name, "method": method, "path": path, "expectedStatus": expected,
+                       "actualStatus": response.code, "passed": passed})
+        if not passed:
+            raise RuntimeError("Auth HTTP validation failed: " + name)
+        return data
+
+    def session_cookie():
+        return next(cookie for cookie in cookies if cookie.name == "JSESSIONID")
+
+    try:
+        call("anonymous current user", "GET", "/api/auth/me", 401)
+        call("registration requires CSRF", "POST", "/api/auth/register", 403, account)
+        token = call("guest CSRF", "GET", "/api/auth/csrf", 200, validate=lambda data: data["headerName"] == "X-CSRF-TOKEN")["token"]
+        cookie = session_cookie()
+        safe_cookie = cookie.has_nonstandard_attr("HttpOnly") and cookie.get_nonstandard_attr("SameSite", "").lower() == "lax"
+        checks.append({"name": "local Session cookie HttpOnly and SameSite=Lax", "passed": safe_cookie})
+        if not safe_cookie:
+            raise RuntimeError("Unexpected Session cookie flags")
+        call("register customer with string ID and no credentials", "POST", "/api/auth/register", 201, account, token,
+             lambda data: data["role"] == "CUSTOMER" and isinstance(data["id"], str) and "passwordHash" not in data and "password" not in data)
+        call("registration does not login", "GET", "/api/auth/me", 401)
+        call("duplicate username", "POST", "/api/auth/register", 409, account, token,
+             lambda data: data["code"] == "USERNAME_EXISTS")
+        call("bad credentials", "POST", "/api/auth/login", 401, {"username":username, "password":"Incorrect123!"}, token,
+             lambda data: data["code"] == "INVALID_CREDENTIALS")
+        old_id = session_cookie().value
+        logged = call("login", "POST", "/api/auth/login", 200, {"username":username, "password":password}, token)
+        rotated = old_id != session_cookie().value
+        checks.append({"name": "login rotates actual JSESSIONID", "passed": rotated})
+        if not rotated:
+            raise RuntimeError("Session ID was not rotated")
+        call("Cookie restores identity", "GET", "/api/auth/me", 200, validate=lambda data: data["id"] == logged["id"])
+        call("pre-login CSRF is rejected", "POST", "/api/auth/logout", 403, {}, token)
+        token = call("refresh CSRF after login", "GET", "/api/auth/csrf", 200)["token"]
+        call("customer denied admin route", "GET", "/api/admin/products", 403)
+        replay_cookies = http.cookiejar.CookieJar()
+        replay_cookies.set_cookie(copy.copy(session_cookie()))
+        replay_client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(replay_cookies))
+        call("logout", "POST", "/api/auth/logout", 204, {}, token)
+        call("logout removes identity", "GET", "/api/auth/me", 401)
+        call("replaying logged-out Session cookie is rejected", "GET", "/api/auth/me", 401, client=replay_client)
+        call("logout CSRF is rejected", "POST", "/api/auth/login", 403, {"username":username,"password":password}, token)
+        call("fresh CSRF after logout", "GET", "/api/auth/csrf", 200)
+    finally:
+        cleanup(username)

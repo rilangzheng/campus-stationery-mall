@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- AI辅助：查询使用绑定参数；注册角色由服务器写死CUSTOMER。 -->
+<mapper namespace="com.campus.stationery.auth.mapper.UserMapper">
+  <sql id="columns">id, username, email, password_hash, role, created_at</sql>
+  <select id="findByUsername" resultType="com.campus.stationery.auth.model.UserAccount">
+    SELECT <include refid="columns"/> FROM app_user WHERE username = #{username}
+  </select>
+  <select id="findByEmail" resultType="com.campus.stationery.auth.model.UserAccount">
+    SELECT <include refid="columns"/> FROM app_user WHERE email = #{email}
+  </select>
+  <insert id="insert">
+    INSERT INTO app_user(username,email,password_hash,role,created_at,updated_at)
+    VALUES(#{username},#{email},#{hash},'CUSTOMER',#{now},#{now})
+  </insert>
+</mapper>

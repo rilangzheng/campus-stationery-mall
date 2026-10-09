@@ -14,23 +14,28 @@ import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import java.io.IOException;
 
 // AI辅助初稿：GET目录公开，写请求保留CSRF；没有开放默认登录或临时管理员。
 @Configuration
 public class SecurityConfig {
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper mapper) throws Exception {
-        var csrfRepository = new HttpSessionCsrfTokenRepository();
-        csrfRepository.setHeaderName("X-CSRF-TOKEN");
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper mapper,
+            HttpSessionCsrfTokenRepository csrfRepository, HttpSessionSecurityContextRepository contexts) throws Exception {
         return http
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfRepository))
+                .securityContext(context -> context.securityContextRepository(contexts).requireExplicitSave(true))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories", "/api/products", "/api/products/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/logout").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/cart/**", "/api/orders/**").hasRole("CUSTOMER")
                         .anyRequest().denyAll())
@@ -52,4 +57,9 @@ public class SecurityConfig {
         mapper.writeValue(response.getWriter(), ErrorResponse.of(code, message));
     }
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    @Bean HttpSessionCsrfTokenRepository csrfTokenRepository() {
+        var repository = new HttpSessionCsrfTokenRepository();
+        repository.setHeaderName("X-CSRF-TOKEN"); return repository;
+    }
+    @Bean HttpSessionSecurityContextRepository securityContextRepository() { return new HttpSessionSecurityContextRepository(); }
 }
