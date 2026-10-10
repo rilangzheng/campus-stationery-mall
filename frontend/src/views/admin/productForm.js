@@ -7,6 +7,7 @@ export function productInput(form,original=null){
   if(!/^\d+$/.test(raw) || Number(raw)>1000000)throw new Error('可售库存须为0至1000000的整数。')
   if(!['ON_SALE','OFF_SALE'].includes(form.status))throw new Error('请选择上架或下架状态。')
   const body={categoryId:form.categoryId,name,specification,description:form.description,price,status:form.status}
+  if(form.imagePath!==undefined)body.imagePath=form.imagePath
   if(!original || Number(raw)!==original.stock){body.stock=Number(raw);if(original)body.expectedStock=original.stock}
   return body
 }

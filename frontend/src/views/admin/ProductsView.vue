@@ -4,15 +4,25 @@ import {auth} from '../../stores/auth.js'
 import {getCategories} from '../../api/catalog.js'
 import {getAdminProducts,getAdminProduct,saveProduct} from '../../api/adminProducts.js'
 import {productInput} from './productForm.js'
+import {uploadProductImage} from '../../api/productImages.js'
 import '../../admin.css'
 const rows=ref([]),categories=ref([]),total=ref(0),loading=ref(false),busy=ref(false),error=ref(''),notice=ref('')
 const original=ref(null),uncertain=ref(false),filters=reactive({page:1,keyword:'',categoryId:'',status:''})
-const form=reactive({categoryId:'',name:'',specification:'',description:'',price:'',stock:'0',status:'OFF_SALE'})
+const form=reactive({categoryId:'',name:'',specification:'',description:'',price:'',stock:'0',status:'OFF_SALE',imagePath:null})
 const admin=computed(()=>auth.state.user?.role==='ADMIN'),blocked=computed(()=>loading.value || busy.value || auth.state.pending || auth.state.loading)
 const pages=computed(()=>Math.max(1,Math.ceil(total.value/10)))
 let controller,serial=0,disposed=false
-function reset(){original.value=null;uncertain.value=false;Object.assign(form,{categoryId:'',name:'',specification:'',description:'',price:'',stock:'0',status:'OFF_SALE'})}
-function fill(product){original.value=product;uncertain.value=false;Object.assign(form,{categoryId:product.categoryId,name:product.name,specification:product.specification,description:product.description,price:product.price,stock:String(product.stock),status:product.status})}
+let formVersion=0
+function reset(){formVersion++;original.value=null;uncertain.value=false;Object.assign(form,{categoryId:'',name:'',specification:'',description:'',price:'',stock:'0',status:'OFF_SALE',imagePath:null})}
+function fill(product){formVersion++;original.value=product;uncertain.value=false;Object.assign(form,{categoryId:product.categoryId,name:product.name,specification:product.specification,description:product.description,price:product.price,stock:String(product.stock),status:product.status,imagePath:product.imagePath})}
+async function upload(event){
+  const file=event.target.files?.[0];event.target.value=''
+  if(!file || blocked.value || !admin.value)return
+  const owner=auth.state.user.id,version=formVersion;busy.value=true;error.value='';notice.value=''
+  try{const result=await uploadProductImage(file);if(!disposed && auth.state.user?.id===owner && formVersion===version){form.imagePath=result.imagePath;notice.value='图片已上传，请保存商品以应用图片。'}}
+  catch(e){if(!disposed && auth.state.user?.id===owner && formVersion===version)error.value=e.status===0?'上传结果尚未确认，请重新选择图片上传。':e.message}
+  finally{busy.value=false}
+}
 async function load(){
   controller?.abort();const current=++serial
   if(!admin.value || disposed){rows.value=[];categories.value=[];total.value=0;loading.value=false;return}
@@ -66,6 +76,8 @@ onBeforeUnmount(()=>{disposed=true;serial++;controller?.abort()})
         <label for="product-stock">可售库存</label><input id="product-stock" v-model="form.stock" type="number" min="0" max="1000000" step="1" :disabled="blocked"><small v-if="original">读取时库存：{{ original.stock }}。库存变化后需重新读取再调整。</small>
         <label for="product-status">上架状态</label><select id="product-status" v-model="form.status" :disabled="blocked"><option value="OFF_SALE">下架</option><option value="ON_SALE">上架</option></select>
         <label for="product-desc">商品描述</label><textarea id="product-desc" v-model="form.description" maxlength="5000" rows="3" :disabled="blocked"></textarea>
+        <label for="product-image">商品图片</label><input id="product-image" type="file" accept="image/jpeg,image/png,image/webp" :disabled="blocked" @change="upload"><small>JPEG、PNG、WebP，最大2MB；上传后需保存商品。</small>
+        <div v-if="form.imagePath" class="admin-image-preview"><img :src="form.imagePath" alt="商品图片预览"><button type="button" :disabled="blocked" @click="form.imagePath=null;notice='图片已从表单移除，请保存商品。'">移除商品图片</button></div>
         <div class="admin-actions"><button class="primary-button" :disabled="blocked || uncertain">{{ busy?'处理中…':original?'保存商品':'新增商品' }}</button><button v-if="original" type="button" :disabled="blocked" @click="edit(original.id)">重新读取商品</button><button type="button" :disabled="blocked" @click="reset">{{ original?'取消编辑':'清空表单' }}</button></div>
       </form><div class="admin-list"><div class="admin-list-head"><h2>商品列表（{{ total }}）</h2><button :disabled="blocked" @click="load">刷新列表</button></div>
         <p v-if="loading" role="status">正在加载商品…</p><p v-else-if="!rows.length">没有符合条件的商品。</p>

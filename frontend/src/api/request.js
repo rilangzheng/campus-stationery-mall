@@ -5,9 +5,10 @@ export class ApiError extends Error {
 export async function request(url, { signal, method = 'GET', body, token, fetcher = fetch } = {}) {
   let response
   const headers = {Accept:'application/json'}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const multipart=body instanceof FormData
+  if (body !== undefined && !multipart) headers['Content-Type'] = 'application/json'
   if (token) headers['X-CSRF-TOKEN'] = token
-  try { response = await fetcher(url, {signal, method, credentials:'same-origin', headers, body:body === undefined ? undefined : JSON.stringify(body)}) }
+  try { response = await fetcher(url, {signal, method, credentials:'same-origin', headers, body:body === undefined ? undefined : multipart ? body : JSON.stringify(body)}) }
   catch (error) {
     if (error.name === 'AbortError') throw error
     throw new ApiError(0, 'NETWORK_ERROR', '连接失败，请检查网络后重试。')
