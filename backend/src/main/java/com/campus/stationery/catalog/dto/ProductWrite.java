@@ -12,6 +12,7 @@ public class ProductWrite {
     public String getSpecification(){return specification;} public String getDescription(){return description;}
     public String getPrice(){return price;} public Integer getStock(){return stock;}
     public Integer getExpectedStock(){return expectedStock;} public ProductStatus getStatus(){return status;}
+    public String getImagePath(){return imagePath;}
     @JsonSetter(nulls=Nulls.FAIL) public void setCategoryId(String value){categoryId=value;}
     @JsonSetter(nulls=Nulls.FAIL) public void setName(String value){name=value.strip();}
     @JsonSetter(nulls=Nulls.FAIL) public void setSpecification(String value){specification=value.strip();}
@@ -31,14 +32,13 @@ public class ProductWrite {
         }
         if(stock!=null && (stock<0 || stock>1000000) || expectedStock!=null && (expectedStock<0 || expectedStock>1000000))throw IdParser.invalid("stock");
         if(creating && expectedStock!=null || !creating && ((stock!=null)!=(expectedStock!=null)))throw IdParser.invalid("expectedStock");
-        // 上传尚未实现，暂时只接受null，不能绕过上传校验引用任意路径。
-        if(imagePath!=null)throw IdParser.invalid("imagePath（图片上传尚未实现）");
+        if(imagePath!=null && !imagePath.matches("/media/products/[0-9a-f]{32}\\.(png|jpg)"))throw IdParser.invalid("imagePath");
     }
     private void text(String value,int max,String field,boolean required){if(value!=null && (required && value.isBlank() || value.codePointCount(0,value.length())>max))throw IdParser.invalid(field);}
     public void apply(Product p){
         if(categoryId!=null)p.setCategoryId(IdParser.positive(categoryId,"categoryId"));
         if(name!=null)p.setName(name);if(specification!=null)p.setSpecification(specification);
         if(description!=null)p.setDescription(description);if(price!=null)p.setPrice(new BigDecimal(price).setScale(2));
-        if(stock!=null)p.setStock(stock);if(status!=null)p.setStatus(status);if(imageProvided)p.setImagePath(null);
+        if(stock!=null)p.setStock(stock);if(status!=null)p.setStatus(status);if(imageProvided)p.setImagePath(imagePath);
     }
 }

@@ -36,6 +36,12 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> missing(NoResourceFoundException ex) {
         return ResponseEntity.status(404).body(ErrorResponse.of("RESOURCE_NOT_FOUND", "资源不存在"));
     }
+    @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+    ResponseEntity<ErrorResponse> unsupported(Exception ex){return ResponseEntity.status(415).body(ErrorResponse.of("UNSUPPORTED_MEDIA_TYPE","请求内容类型不支持"));}
+    @ExceptionHandler(org.springframework.web.multipart.MultipartException.class)
+    ResponseEntity<ErrorResponse> invalidMultipart(Exception ex){return ResponseEntity.badRequest().body(ErrorResponse.of("VALIDATION_ERROR","上传请求格式不合法"));}
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    ResponseEntity<ErrorResponse> tooLarge(Exception ex){return ResponseEntity.status(413).body(ErrorResponse.of("IMAGE_TOO_LARGE","图片上传超过大小限制，请压缩后重试"));}
     @ExceptionHandler(org.springframework.dao.PessimisticLockingFailureException.class)
     ResponseEntity<ErrorResponse> lockConflict(Exception ex) {
         return ResponseEntity.status(503).body(ErrorResponse.of("TRANSACTION_RETRY", "操作发生冲突，请重试"));

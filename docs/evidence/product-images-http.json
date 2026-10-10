@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-10",
+  "scope": "packaged backend, dedicated MySQL and Vite proxy; disposable fixtures",
+  "checks": [
+    {
+      "name": "png content decoding",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "png public GET 18080",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "png public GET 5173",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "jpg content decoding",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "jpg public GET 18080",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "jpg public GET 5173",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "webp content decoding",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "webp public GET 18080",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "webp public GET 5173",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "reject SVG",
+      "expectedStatus": 415,
+      "actualStatus": 415,
+      "passed": true
+    },
+    {
+      "name": "reject empty",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "actual multipart 2MB limit",
+      "expectedStatus": 413,
+      "actualStatus": 413,
+      "passed": true
+    },
+    {
+      "name": "reject repeated files",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "missing CSRF",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "non multipart",
+      "expectedStatus": 415,
+      "actualStatus": 415,
+      "passed": true
+    },
+    {
+      "name": "create product with image",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "clear image",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "restore image",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    }
+  ]
+}
