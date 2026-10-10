@@ -18,4 +18,7 @@ public interface ProductMapper {
     Product lockById(long id);
     void insert(Product product);
     void update(Product product);
+    long orderReferences(long id);
+    int deleteCartRows(long id);
+    int delete(long id);
 }

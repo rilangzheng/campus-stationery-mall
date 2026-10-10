@@ -15,4 +15,5 @@ public class AdminProductController {
     @GetMapping("/{id}") public ProductResponse detail(@PathVariable String id){return service.detail(IdParser.positive(id,"id"));}
     @PostMapping public ResponseEntity<ProductResponse> create(@RequestBody ProductWrite body){body.validate(true);return ResponseEntity.status(HttpStatus.CREATED).body(service.create(body));}
     @PatchMapping("/{id}") public ProductResponse update(@PathVariable String id,@RequestBody ProductWrite body){body.validate(false);return service.update(IdParser.positive(id,"id"),body);}
+    @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable String id){service.delete(IdParser.positive(id,"id"));return ResponseEntity.noContent().build();}
 }

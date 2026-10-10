@@ -13,4 +13,5 @@ public class AdminOrderController {
     @GetMapping public PageResponse<OrderSummary> list(@RequestParam MultiValueMap<String,String> params){return service.adminList(AdminOrderQuery.from(params));}
     @GetMapping("/{id}") public AdminOrderDetail detail(@PathVariable String id){return service.adminDetail(IdParser.positive(id,"id"));}
     @PostMapping("/{id}/ship") public AdminOrderDetail ship(@PathVariable String id,@RequestBody EmptyOrderAction body){return service.ship(IdParser.positive(id,"id"));}
+    @PostMapping("/{id}/cancel") public AdminOrderDetail cancel(@PathVariable String id,@RequestBody EmptyOrderAction body){return service.adminCancel(IdParser.positive(id,"id"));}
 }

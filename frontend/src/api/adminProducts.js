@@ -8,3 +8,4 @@ async function read(path,signal){
 export const getAdminProducts=(filters,signal)=>read('/api/admin/products?'+adminProductQuery(filters),signal)
 export const getAdminProduct=(id,signal)=>read('/api/admin/products/'+encodeURIComponent(id),signal)
 export const saveProduct=(id,body)=>auth.mutate('/api/admin/products'+(id?'/'+encodeURIComponent(id):''),body,id?'PATCH':'POST')
+export const deleteProduct=id=>auth.mutate('/api/admin/products/'+encodeURIComponent(id),undefined,'DELETE')

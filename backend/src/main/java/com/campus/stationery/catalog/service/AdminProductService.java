@@ -36,5 +36,10 @@ public class AdminProductService {
         return detail(id);
     }
     private void category(long id){if(categories.findById(id)==null)throw missing("分类");}
+    @Transactional public void delete(long id){
+        if(products.lockById(id)==null)throw missing("商品");
+        if(products.orderReferences(id)>0)throw new BusinessException("PRODUCT_IN_USE","商品已被订单引用，请改用下架",HttpStatus.CONFLICT);
+        products.deleteCartRows(id);products.delete(id);
+    }
     private BusinessException missing(String resource){return new BusinessException("RESOURCE_NOT_FOUND",resource+"不存在",HttpStatus.NOT_FOUND);}
 }

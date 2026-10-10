@@ -105,7 +105,14 @@ public class OrderService {
     @Transactional
     public OrderDetail cancel(long userId,long id){
         var order=mapper.lockOwn(userId,id);if(order==null)throw missing();
-        if("CANCELLED".equals(order.status))return response(order);
+        cancelLocked(order);return response(order);
+    }
+    @Transactional public AdminOrderDetail adminCancel(long id){
+        var order=mapper.lockAdmin(id);if(order==null)throw missing();cancelLocked(order);return adminResponse(order);
+    }
+    private void cancelLocked(OrderRow order){
+        if("CANCELLED".equals(order.status))return;
+        long id=order.id;
         if(!"PENDING_PAYMENT".equals(order.status))throw invalidState();
         var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
         // 明细按商品ID排序。状态与所有库存恢复在一个事务，失败不留下半次取消。
@@ -115,7 +122,6 @@ public class OrderService {
         }
         if(mapper.markCancelled(id,now)!=1)throw invalidState();
         order.status="CANCELLED";order.cancelledAt=now;order.updatedAt=now;
-        return response(order);
     }
     private static BusinessException invalidState(){return conflict("INVALID_ORDER_STATE","当前订单状态不允许此操作");}
     @Transactional(readOnly=true)
@@ -139,7 +145,7 @@ public class OrderService {
         row.status="SHIPPED";row.shippedAt=now;row.updatedAt=now;
         return adminResponse(row);
     }
-    private List<String> adminActions(OrderRow row){return "PAID".equals(row.status)?List.of("SHIP"):List.of();}
+    private List<String> adminActions(OrderRow row){return "PAID".equals(row.status)?List.of("SHIP"):"PENDING_PAYMENT".equals(row.status)?List.of("CANCEL"):List.of();}
     private AdminOrderDetail adminResponse(OrderRow row){
         var task=mapper.notification(row.id);
         var notification=task==null?null:new AdminOrderDetail.Notification(task.id.toString(),task.type,task.status,task.attempts,task.recipient,date(task.nextAttemptAt),date(task.processingStartedAt),date(task.sentAt),task.lastError,date(task.updatedAt));
