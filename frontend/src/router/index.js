@@ -6,6 +6,7 @@ import CartView from '../views/cart/CartView.vue'
 import CheckoutView from '../views/order/CheckoutView.vue'
 import OrderDetailView from '../views/order/OrderDetailView.vue'
 import OrdersView from '../views/order/OrdersView.vue'
+import CategoriesView from '../views/admin/CategoriesView.vue'
 export default createRouter({history:createWebHistory(), routes:[
   {path:'/', redirect:'/products'},
   {path:'/products', component:CatalogView},
@@ -16,5 +17,6 @@ export default createRouter({history:createWebHistory(), routes:[
   {path:'/checkout', component:CheckoutView},
   {path:'/orders/:id', component:OrderDetailView},
   {path:'/orders',component:OrdersView},
+  {path:'/admin/categories',component:CategoriesView},
   {path:'/:pathMatch(.*)*', component:{template:'<section class="state"><h1>页面不存在</h1><RouterLink to="/products">返回商品列表</RouterLink></section>'}}
 ], scrollBehavior:()=>({top:0})})
