@@ -1,4 +1,17 @@
 spring:
+  mail:
+    host: ${SMTP_HOST:127.0.0.1}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.ssl.enable: ${SMTP_SSL:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   application:
     name: stationery-backend
   profiles:
@@ -42,3 +55,8 @@ payment:
   mode: ${PAYMENT_MODE:disabled}
 storage:
   product-images: ${UPLOAD_DIR:${user.dir}/.local/uploads/products}
+
+notifications:
+  enabled: ${SMTP_ENABLED:false}
+  from: ${SMTP_FROM:campus@example.test}
+  scan-ms: ${NOTIFICATION_SCAN_MS:30000}

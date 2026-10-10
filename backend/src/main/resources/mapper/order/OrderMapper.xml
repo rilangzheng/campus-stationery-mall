@@ -10,7 +10,7 @@
   <select id="customer" resultType="com.campus.stationery.auth.model.UserAccount">SELECT id,username,email,password_hash,role,created_at FROM app_user WHERE id=#{userId}</select>
   <select id="notification" resultType="com.campus.stationery.order.model.NotificationRow">SELECT id,type,status,attempts,recipient,next_attempt_at,processing_started_at,sent_at,last_error,updated_at FROM email_notification WHERE order_id=#{orderId} AND type='SHIPMENT'</select>
   <update id="markShipped">UPDATE orders SET status='SHIPPED',shipped_at=#{now},updated_at=#{now} WHERE id=#{id} AND status='PAID'</update>
-  <insert id="insertShipment">INSERT INTO email_notification(order_id,type,recipient,subject,body,status,attempts,next_attempt_at,created_at,updated_at) VALUES(#{order.id},'SHIPMENT',#{order.notificationEmail},'校园商城发货通知',CONCAT('您的订单 ',#{order.orderNo},' 已发货，请关注校园收货安排。'),'PENDING',0,#{now},#{now},#{now})</insert>
+  <insert id="insertShipment">INSERT INTO email_notification(order_id,type,recipient,subject,body,status,attempts,next_attempt_at,created_at,updated_at) VALUES(#{order.id},'SHIPMENT',#{order.notificationEmail},'校园商城发货通知',#{body},'PENDING',0,#{now},#{now},#{now})</insert>
   <select id="lockUserEmail" resultType="string" flushCache="true" useCache="false">SELECT email FROM app_user WHERE id=#{userId} FOR UPDATE</select>
   <select id="lockByKey" resultType="com.campus.stationery.order.model.OrderRow" flushCache="true" useCache="false">SELECT * FROM orders WHERE user_id=#{userId} AND request_key=#{key} FOR UPDATE</select>
   <select id="findOwn" resultType="com.campus.stationery.order.model.OrderRow">SELECT * FROM orders WHERE user_id=#{userId} AND id=#{id}</select>

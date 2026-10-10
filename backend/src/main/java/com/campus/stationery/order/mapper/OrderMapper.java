@@ -17,7 +17,7 @@ public interface OrderMapper {
     com.campus.stationery.auth.model.UserAccount customer(long userId);
     NotificationRow notification(long orderId);
     int markShipped(@Param("id") long id,@Param("now") LocalDateTime now);
-    int insertShipment(@Param("order") OrderRow order,@Param("now") LocalDateTime now);
+    int insertShipment(@Param("order") OrderRow order,@Param("now") LocalDateTime now,@Param("body") String body);
     OrderRow lockByKey(@Param("userId") long userId,@Param("key") String key);
     OrderRow findOwn(@Param("userId") long userId,@Param("id") long id);
     OrderRow lockOwn(@Param("userId") long userId,@Param("id") long id);

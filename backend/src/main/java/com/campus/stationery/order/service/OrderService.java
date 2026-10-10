@@ -141,7 +141,8 @@ public class OrderService {
         if(!"PAID".equals(row.status))throw invalidState();
         var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
         if(mapper.markShipped(id,now)!=1)throw invalidState();
-        mapper.insertShipment(row,now);
+        String summary=mapper.items(id).stream().map(i->i.productName+"（"+i.specification+"）×"+i.quantity).collect(java.util.stream.Collectors.joining("\n"));
+        mapper.insertShipment(row,now,"您的订单 "+row.orderNo+" 已发货。\n商品：\n"+summary+"\n发货时间："+now+"（北京时间）\n请登录校园商城，在我的订单中查询详情。");
         row.status="SHIPPED";row.shippedAt=now;row.updatedAt=now;
         return adminResponse(row);
     }
@@ -149,7 +150,7 @@ public class OrderService {
     private AdminOrderDetail adminResponse(OrderRow row){
         var task=mapper.notification(row.id);
         var notification=task==null?null:new AdminOrderDetail.Notification(task.id.toString(),task.type,task.status,task.attempts,task.recipient,date(task.nextAttemptAt),date(task.processingStartedAt),date(task.sentAt),task.lastError,date(task.updatedAt));
-        return new AdminOrderDetail(response(row,adminActions(row)),com.campus.stationery.auth.dto.UserResponse.from(mapper.customer(row.userId)),notification);
+        return new AdminOrderDetail(response(row,task!=null&&"FAILED".equals(task.status)?List.of("RETRY_NOTIFICATION"):adminActions(row)),com.campus.stationery.auth.dto.UserResponse.from(mapper.customer(row.userId)),notification);
     }
     @Transactional
     public OrderDetail confirmReceipt(long userId,long id){

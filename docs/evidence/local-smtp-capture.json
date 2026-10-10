@@ -1,0 +1,41 @@
+{
+  "scope": "localhost SMTP capture only; no external mailbox delivery",
+  "messages": [
+    {
+      "id": "25bb177e-69ad-4378-8a73-db2827551e22",
+      "receivedAt": "2026-10-10T15:04:07.514027+08:00",
+      "to": "finalcust_fcf9eec3@example.com",
+      "subject": "校园商城发货通知",
+      "body": "您的订单 2d0e5c3ce1974b92ad79707d0ffc3e1f 已发货。\n商品：\n模块验收笔记本_fcf9eec3_0（A5 / 80页）×2\n发货时间：2026-10-10T15:04:07.273（北京时间）\n请登录校园商城，在我的订单中查询详情。"
+    },
+    {
+      "id": "21c6c012-6e3c-448b-ae9e-4a7effa92229",
+      "receivedAt": "2026-10-10T15:04:42.078907+08:00",
+      "to": "finalcust_fcf9eec3@example.com",
+      "subject": "校园商城发货通知",
+      "body": "您的订单 9571a32b427f40338a7c917df6cd217c 已发货。\n商品：\n模块验收笔记本_fcf9eec3_0（A5 / 80页）×2\n发货时间：2026-10-10T15:04:07.848（北京时间）\n请登录校园商城，在我的订单中查询详情。"
+    }
+  ],
+  "checks": [
+    {
+      "name": "retry completed",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "UI cancellation persisted",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "HTTP delete after browser confirmation preview",
+      "status": 204,
+      "passed": true
+    },
+    {
+      "name": "product absent after delete",
+      "status": 404,
+      "passed": true
+    }
+  ]
+}

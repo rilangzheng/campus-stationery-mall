@@ -11,3 +11,6 @@ server:
         secure: false
 payment:
   mode: mock
+
+notifications:
+  enabled: false
