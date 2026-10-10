@@ -1,6 +1,6 @@
 # 校园商城前端
 
-管理员分类及商品管理已接入`/admin/categories`和`/admin/products`，支持商品新增、编辑、上下架、库存冲突核对与分页筛选。当前整套30项前端测试、构建和浏览器联调通过。使用见[分类报告](../docs/20-管理员分类管理验证报告.md)、[商品前端报告](../docs/22-管理员商品前端验证报告.md)。图片上传与预览已实现，选择后自动上传，保存商品才应用；清除也需保存。见[图片前端报告](../docs/24-商品图片前端验证报告.md)。管理员订单列表/详情/发货已实现，见[管理订单使用步骤](../docs/26-管理员订单前端验证报告.md)。
+管理员分类及商品管理已接入`/admin/categories`和`/admin/products`，支持商品新增、编辑、上下架、库存冲突核对与分页筛选。当前整套32项前端测试、构建和浏览器联调通过。使用见[分类报告](../docs/20-管理员分类管理验证报告.md)、[商品前端报告](../docs/22-管理员商品前端验证报告.md)。图片上传与预览已实现，选择后自动上传，保存商品才应用；清除也需保存。见[图片前端报告](../docs/24-商品图片前端验证报告.md)。管理员订单列表/详情/发货已实现，见[管理订单使用步骤](../docs/26-管理员订单前端验证报告.md)。顾客确认收货已接入，见[使用与验证步骤](../docs/28-确认收货前端验证报告.md)。
 
 已实现商品浏览、账户、购物车、订单确认、本人订单列表/详情及模拟支付/取消。页面调用真实后端，不内置演示商品数组。商品图片为空时显示占位图。阅读顺序见[账户前端报告](../docs/13-账户前端验证报告.md)、[购物车前端报告](../docs/15-购物车前端验证报告.md)、[订单前端报告](../docs/17-订单前端验证报告.md)和[订单状态前端报告](../docs/19-订单状态前端验证报告.md)。
 
@@ -47,4 +47,4 @@ npm run build
 
 待确认订单请求使用按账号区分的sessionStorage，包含商品预览、收货信息和requestKey，供本标签页刷新重试；成功、400/401/409失败或身份变化后清除。未保存密码、Cookie、CSRF。关闭标签页会结束该会话存储；清除浏览器存储会丢失本地恢复信息。
 
-阅读入口：`src/views/order/CheckoutView.vue`表单和请求生命周期、`checkout.js`持久化重试、`OrdersView.vue`列表、`OrderDetailView.vue`本人快照和状态操作、`lifecycle.js`失败结果核对；后台见`src/views/admin/CategoriesView.vue`、`ProductsView.vue`和`productForm.js`。图片入口另见src/api/productImages.js与ProductsView.vue；管理员订单入口为src/views/admin/OrdersView.vue、OrderDetailView.vue及src/api/adminOrders.js。
+阅读入口：`src/views/order/CheckoutView.vue`表单和请求生命周期、`checkout.js`持久化重试、`OrdersView.vue`列表、`OrderDetailView.vue`本人快照和状态操作、`lifecycle.js`失败结果核对；后台见`src/views/admin/CategoriesView.vue`、`ProductsView.vue`和`productForm.js`。图片入口另见src/api/productImages.js与ProductsView.vue；管理员订单入口为src/views/admin/OrdersView.vue、OrderDetailView.vue及src/api/adminOrders.js。确认收货入口仍在顾客OrderDetailView.vue，
