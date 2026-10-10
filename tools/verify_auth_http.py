@@ -8,9 +8,10 @@ import json
 import secrets
 import urllib.error
 import urllib.request
+import uuid
 
 
-def verify_auth(base_url, checks, cleanup, include_cart=False):
+def verify_auth(base_url, checks, cleanup, include_cart=False, include_order=False):
     cookies = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(cookies))
     username = "http_" + secrets.token_hex(5)
@@ -81,6 +82,24 @@ def verify_auth(base_url, checks, cleanup, include_cart=False):
             call("delete unavailable item", "DELETE", "/api/cart/items/" + shortage["id"], 204, token=token)
             call("delete own item", "DELETE", "/api/cart/items/" + item["id"], 204, token=token)
             call("cart empty after delete", "GET", "/api/cart/items", 200, validate=lambda data: data["items"] == [])
+        if include_order:
+            call("prepare selected cart for order", "POST", "/api/cart/items", 201,
+                 {"productId":"105","quantity":2}, token)
+            request = {"requestKey":str(uuid.uuid4()),"items":[{"productId":"105","quantity":2}],
+                       "receiver":{"name":"演示顾客","phone":"00000000000","address":"校园A栋"}}
+            order = call("create pending order with database prices", "POST", "/api/orders", 201, request, token,
+                         lambda data: data["status"] == "PENDING_PAYMENT" and data["totalAmount"] == "25.00"
+                         and data["notificationEmail"] == account["email"] and data["items"][0]["unitPrice"] == "12.50"
+                         and data["paymentMethod"] is None and data["allowedActions"] == [])
+            call("retry returns identical order", "POST", "/api/orders", 200, request, token, lambda data: data == order)
+            call("read own persisted order", "GET", "/api/orders/" + order["id"], 200, validate=lambda data: data == order)
+            call("selected cart cleared after order", "GET", "/api/cart/items", 200, validate=lambda data: data["items"] == [])
+            changed = copy.deepcopy(request)
+            changed["receiver"]["address"] = "校园B栋"
+            call("changed request cannot reuse key", "POST", "/api/orders", 409, changed, token,
+                 lambda data: data["code"] == "IDEMPOTENCY_CONFLICT")
+            anonymous = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            call("anonymous cannot read order", "GET", "/api/orders/" + order["id"], 401, client=anonymous)
         replay_cookies = http.cookiejar.CookieJar()
         replay_cookies.set_cookie(copy.copy(session_cookie()))
         replay_client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(replay_cookies))

@@ -33,7 +33,7 @@ python tools/dev_backend.py verify
 python tools/dev_backend.py run
 ```
 
-看到“数据库连接验证成功”后说明数据库已实际连接。默认地址`http://127.0.0.1:18080`，Ctrl+C退出。GET /api/categories、/api/products及/api/products/105现在返回真实数据；尚无商城首页或登录功能。管理访问401是安全边界生效，不是已实现管理员功能。
+看到“数据库连接验证成功”后说明数据库已实际连接。默认地址`http://127.0.0.1:18080`，Ctrl+C退出。商品查询、注册登录、购物车、创建订单和本人订单详情已实现。管理访问401是安全边界生效，不是已实现管理员功能。
 
 3. 如只需要准备数据库或执行测试：
 
@@ -81,3 +81,11 @@ mvn spring-boot:run
 - verify额外启动打包JAR，验证开发库连接以及10个实际HTTP商品/安全响应；共37项自动测试和11项运行检查。
 
 Web测试中的ProbeController及模拟用户仅位于测试源码，不进入生产JAR，不等于已完成商品或登录模块。
+
+## 订单创建验证
+
+```powershell
+python tools/dev_backend.py verify-order
+```
+
+执行整套真实MySQL测试并启动打包JAR，以真实Cookie/CSRF验证购物车→订单→重试→详情。使用独立测试库；完成或失败时清理本次临时账户的订单/明细/购物车，并按其待付款订单明细恢复库存，然后停止验证进程。证据见`docs/evidence/backend-order.json`，说明见`docs/16-订单创建后端验证报告.md`。订单接口要求顾客身份，创建还要求CSRF；金额不可由客户端指定。
