@@ -1,0 +1,10 @@
+{
+  "command": "python tools/dev_backend.py verify-lifecycle",
+  "tests": 124,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "runtimeChecks": 59,
+  "mysql": "dedicated independent test database; no H2 substitution",
+  "date": "2026-10-10"
+}

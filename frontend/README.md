@@ -47,4 +47,6 @@ npm run build
 
 待确认订单请求使用按账号区分的sessionStorage，包含商品预览、收货信息和requestKey，供本标签页刷新重试；成功、400/401/409失败或身份变化后清除。未保存密码、Cookie、CSRF。关闭标签页会结束该会话存储；清除浏览器存储会丢失本地恢复信息。
 
-阅读入口：`src/views/order/CheckoutView.vue`表单和请求生命周期、`checkout.js`持久化重试、`OrdersView.vue`列表、`OrderDetailView.vue`本人快照和状态操作、`lifecycle.js`失败结果核对；后台见`src/views/admin/CategoriesView.vue`、`ProductsView.vue`和`productForm.js`。图片入口另见src/api/productImages.js与ProductsView.vue；管理员订单入口为src/views/admin/OrdersView.vue、OrderDetailView.vue及src/api/adminOrders.js。确认收货入口仍在顾客OrderDetailView.vue，
+阅读入口：`src/views/order/CheckoutView.vue`表单和请求生命周期、`checkout.js`持久化重试、`OrdersView.vue`列表、`OrderDetailView.vue`本人快照和状态操作、`lifecycle.js`失败结果核对；后台见`src/views/admin/CategoriesView.vue`、`ProductsView.vue`和`productForm.js`。图片入口另见src/api/productImages.js与ProductsView.vue；管理员订单入口为src/views/admin/OrdersView.vue、OrderDetailView.vue及src/api/adminOrders.js。确认收货入口仍在顾客OrderDetailView.vue，通知发送及重试已实现，详情页可查看发送状态；统计入口为StatisticsView.vue。
+
+当前完整验证：124项后端测试、34项前端测试、生产构建通过，见[完整验收报告](../docs/32-完整功能验收报告.md)。本地邮件工具和配置见[31号报告](../docs/31-邮件发送与重试验证报告.md)，真实邮箱与部署尚未验收。

@@ -101,3 +101,5 @@ python tools/dev_backend.py verify-lifecycle
 GET /api/orders支持page、size和status，仅本人订单；POST /api/orders/{id}/mock-payment和/cancel输入必须是空对象且携带CSRF。列表不返回收货信息。配置payment.mode从PAYMENT_MODE读取，local默认mock，其他配置默认disabled；只有mock启用模拟支付，否则接口404，allowedActions仅允许取消。没有真实支付渠道或资金交易。
 
 验证脚本使用独立测试库，完成后仅按本次账号未取消的订单明细恢复预占库存；已取消订单不再恢复，删除夹具并停止验证进程。82项后端测试和60项实际运行检查，详见`docs/18-订单状态后端验证报告.md`。
+
+当前完整验证：124项后端测试、34项前端测试、生产构建通过，见[完整验收报告](../docs/32-完整功能验收报告.md)。本地邮件工具和配置见[31号报告](../docs/31-邮件发送与重试验证报告.md)，真实邮箱与部署尚未验收。
