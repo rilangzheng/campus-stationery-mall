@@ -9,3 +9,5 @@ server:
     session:
       cookie:
         secure: false
+payment:
+  mode: mock

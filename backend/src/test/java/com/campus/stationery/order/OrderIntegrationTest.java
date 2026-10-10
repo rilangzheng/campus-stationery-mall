@@ -37,7 +37,7 @@ class OrderIntegrationTest {
         var order=create(body(UUID.randomUUID().toString(),items(105,2)),201);
         String id=order.get("id").asText();assertEquals("25.00",order.get("totalAmount").asText());
         assertEquals("PENDING_PAYMENT",order.get("status").asText());assertEquals("演示顾客",order.at("/receiver/name").asText());
-        assertEquals("order_owner@example.com",order.get("notificationEmail").asText());assertTrue(order.get("paidAt").isNull());assertTrue(order.get("allowedActions").isEmpty());
+        assertEquals("order_owner@example.com",order.get("notificationEmail").asText());assertTrue(order.get("paidAt").isNull());assertEquals(2,order.get("allowedActions").size());
         assertEquals(28,jdbc.queryForObject("SELECT stock FROM product WHERE id=105",Integer.class));
         assertEquals(101,jdbc.queryForObject("SELECT product_id FROM cart_item WHERE user_id=?",Integer.class,owner.id()));
         jdbc.update("UPDATE product SET name='改名商品',price=20 WHERE id=105");

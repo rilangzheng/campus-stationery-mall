@@ -3,6 +3,7 @@ package com.campus.stationery.order.service;
 import com.campus.stationery.catalog.model.ProductStatus;
 import com.campus.stationery.common.exception.BusinessException;
 import com.campus.stationery.common.validation.IdParser;
+import com.campus.stationery.common.response.PageResponse;
 import com.campus.stationery.order.dto.*;
 import com.campus.stationery.order.mapper.OrderMapper;
 import com.campus.stationery.order.model.*;
@@ -14,6 +15,7 @@ import java.time.*;
 import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.annotation.Isolation;
 
@@ -25,8 +27,9 @@ public class OrderService {
     private final Clock clock;
     private final ObjectMapper json;
     private final Validator validator;
-    public OrderService(OrderMapper mapper,Clock clock,ObjectMapper json,Validator validator) {
-        this.mapper=mapper;this.clock=clock;this.json=json;this.validator=validator;
+    private final boolean mockEnabled;
+    public OrderService(OrderMapper mapper,Clock clock,ObjectMapper json,Validator validator,@Value("${payment.mode:disabled}") String paymentMode) {
+        this.mapper=mapper;this.clock=clock;this.json=json;this.validator=validator;this.mockEnabled="mock".equals(paymentMode);
     }
     public record CreateResult(boolean created,OrderDetail order) {}
     // RC避免“尚不存在的幂等键”间隙锁与商品锁构成循环等待；显式行锁仍保留。
@@ -81,6 +84,41 @@ public class OrderService {
     public OrderDetail detail(long userId,long id) {
         var row=mapper.findOwn(userId,id);if(row==null) throw missing();return response(row);
     }
+    @Transactional(readOnly=true)
+    public PageResponse<OrderSummary> list(long userId,OrderQuery query){
+        long total=mapper.countOwn(userId,query);
+        var rows=mapper.listOwn(userId,query).stream().map(row->new OrderSummary(row.id.toString(),row.orderNo,row.status,money(row.totalAmount),row.paymentMethod,
+            date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),actions(row))).toList();
+        return new PageResponse<>(rows,total,query.page(),query.size());
+    }
+    @Transactional
+    public OrderDetail mockPayment(long userId,long id){
+        if(!mockEnabled)throw missing();
+        var order=mapper.lockOwn(userId,id);if(order==null)throw missing();
+        if(Set.of("PAID","SHIPPED","COMPLETED").contains(order.status))return response(order);
+        if(!"PENDING_PAYMENT".equals(order.status))throw invalidState();
+        var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        if(mapper.markPaid(id,now)!=1)throw invalidState();
+        order.status="PAID";order.paymentMethod="MOCK";order.paidAt=now;order.updatedAt=now;
+        return response(order);
+    }
+    @Transactional
+    public OrderDetail cancel(long userId,long id){
+        var order=mapper.lockOwn(userId,id);if(order==null)throw missing();
+        if("CANCELLED".equals(order.status))return response(order);
+        if(!"PENDING_PAYMENT".equals(order.status))throw invalidState();
+        var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        // 明细按商品ID排序。状态与所有库存恢复在一个事务，失败不留下半次取消。
+        for(var item:mapper.items(id)){
+            if(mapper.lockProduct(item.productId)==null)throw missing();
+            if(mapper.restoreStock(item.productId,item.quantity,now)!=1)throw conflict("STOCK_LIMIT_EXCEEDED","恢复库存将超过上限，请联系管理员核对库存");
+        }
+        if(mapper.markCancelled(id,now)!=1)throw invalidState();
+        order.status="CANCELLED";order.cancelledAt=now;order.updatedAt=now;
+        return response(order);
+    }
+    private static BusinessException invalidState(){return conflict("INVALID_ORDER_STATE","当前订单状态不允许此操作");}
+    private List<String> actions(OrderRow row){return "PENDING_PAYMENT".equals(row.status)?mockEnabled?List.of("MOCK_PAYMENT","CANCEL"):List.of("CANCEL"):List.of();}
     private String hash(SortedMap<Long,Integer> quantities,CreateOrderRequest.Receiver receiver) {
         // 明确字段顺序、ID十进制规范化、UTF-8紧凑JSON；不包含价格或邮箱。
         var items=quantities.entrySet().stream().map(e->{
@@ -94,9 +132,8 @@ public class OrderService {
     private OrderDetail response(OrderRow row) {
         var lines=mapper.items(row.id).stream().map(line->new OrderDetail.Item(line.id.toString(),line.productId.toString(),line.productName,line.specification,
                 money(line.unitPrice),line.quantity,money(line.lineTotal))).toList();
-        // 后续付款/取消接口完成后再开放相应操作。
         return new OrderDetail(row.id.toString(),row.orderNo,row.status,money(row.totalAmount),row.paymentMethod,
-                date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),List.of(),
+                date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),actions(row),
                 new CreateOrderRequest.Receiver(row.receiverName,row.receiverPhone,row.receiverAddress),row.notificationEmail,lines);
     }
     private static OffsetDateTime date(LocalDateTime value) {return value==null?null:value.atOffset(ZoneOffset.ofHours(8));}

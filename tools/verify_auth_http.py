@@ -11,7 +11,7 @@ import urllib.request
 import uuid
 
 
-def verify_auth(base_url, checks, cleanup, include_cart=False, include_order=False):
+def verify_auth(base_url, checks, cleanup, include_cart=False, include_order=False, include_lifecycle=False):
     cookies = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(cookies))
     username = "http_" + secrets.token_hex(5)
@@ -90,7 +90,7 @@ def verify_auth(base_url, checks, cleanup, include_cart=False, include_order=Fal
             order = call("create pending order with database prices", "POST", "/api/orders", 201, request, token,
                          lambda data: data["status"] == "PENDING_PAYMENT" and data["totalAmount"] == "25.00"
                          and data["notificationEmail"] == account["email"] and data["items"][0]["unitPrice"] == "12.50"
-                         and data["paymentMethod"] is None and data["allowedActions"] == [])
+                         and data["paymentMethod"] is None and data["allowedActions"] == ["MOCK_PAYMENT","CANCEL"])
             call("retry returns identical order", "POST", "/api/orders", 200, request, token, lambda data: data == order)
             call("read own persisted order", "GET", "/api/orders/" + order["id"], 200, validate=lambda data: data == order)
             call("selected cart cleared after order", "GET", "/api/cart/items", 200, validate=lambda data: data["items"] == [])
@@ -100,6 +100,27 @@ def verify_auth(base_url, checks, cleanup, include_cart=False, include_order=Fal
                  lambda data: data["code"] == "IDEMPOTENCY_CONFLICT")
             anonymous = urllib.request.build_opener(urllib.request.ProxyHandler({}))
             call("anonymous cannot read order", "GET", "/api/orders/" + order["id"], 401, client=anonymous)
+            if include_lifecycle:
+                path="/api/orders/" + order["id"]
+                call("list own pending order without contact data", "GET", "/api/orders?status=PENDING_PAYMENT", 200,
+                     validate=lambda data:data["total"]==1 and data["items"][0]["id"]==order["id"] and "receiver" not in data["items"][0])
+                paid=call("mock payment records paidAt and MOCK", "POST", path+"/mock-payment", 200, {}, token,
+                          lambda data:data["status"]=="PAID" and data["paymentMethod"]=="MOCK" and data["paidAt"] is not None and data["totalAmount"]=="25.00" and data["allowedActions"]==[])
+                call("repeat payment returns same result", "POST", path+"/mock-payment", 200, {}, token, lambda data:data==paid)
+                call("paid order cannot cancel", "POST", path+"/cancel", 409, {}, token, lambda data:data["code"]=="INVALID_ORDER_STATE")
+                call("list paid filter", "GET", "/api/orders?status=PAID", 200,validate=lambda data:data["total"]==1)
+                call("prepare second cart", "POST", "/api/cart/items", 201,{"productId":"105","quantity":2},token)
+                another=copy.deepcopy(request);another["requestKey"]=str(uuid.uuid4())
+                second=call("create second order for cancellation", "POST", "/api/orders", 201,another,token)
+                second_path="/api/orders/"+second["id"]
+                cancelled=call("cancel pending order", "POST", second_path+"/cancel",200,{},token,
+                               lambda data:data["status"]=="CANCELLED" and data["cancelledAt"] is not None and data["paidAt"] is None and data["allowedActions"]==[])
+                call("repeat cancellation returns same result", "POST",second_path+"/cancel",200,{},token,lambda data:data==cancelled)
+                call("cancelled order cannot pay", "POST",second_path+"/mock-payment",409,{},token,lambda data:data["code"]=="INVALID_ORDER_STATE")
+                call("list cancelled filter", "GET", "/api/orders?status=CANCELLED",200,validate=lambda data:data["total"]==1)
+                call("list has both orders", "GET", "/api/orders",200,validate=lambda data:data["total"]==2)
+                call("page beyond end preserves total", "GET", "/api/orders?page=3&size=1",200,validate=lambda data:data["total"]==2 and data["items"]==[])
+                call("invalid order filter rejected", "GET", "/api/orders?status=BAD",400)
         replay_cookies = http.cookiejar.CookieJar()
         replay_cookies.set_cookie(copy.copy(session_cookie()))
         replay_client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(replay_cookies))

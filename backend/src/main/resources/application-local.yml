@@ -3,3 +3,5 @@ server:
     session:
       cookie:
         secure: false
+payment:
+  mode: ${PAYMENT_MODE:mock}

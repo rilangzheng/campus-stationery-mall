@@ -89,3 +89,13 @@ python tools/dev_backend.py verify-order
 ```
 
 执行整套真实MySQL测试并启动打包JAR，以真实Cookie/CSRF验证购物车→订单→重试→详情。使用独立测试库；完成或失败时清理本次临时账户的订单/明细/购物车，并按其待付款订单明细恢复库存，然后停止验证进程。证据见`docs/evidence/backend-order.json`，说明见`docs/16-订单创建后端验证报告.md`。订单接口要求顾客身份，创建还要求CSRF；金额不可由客户端指定。
+
+## 订单列表、模拟支付及取消
+
+```powershell
+python tools/dev_backend.py verify-lifecycle
+```
+
+GET /api/orders支持page、size和status，仅本人订单；POST /api/orders/{id}/mock-payment和/cancel输入必须是空对象且携带CSRF。列表不返回收货信息。配置payment.mode从PAYMENT_MODE读取，local默认mock，其他配置默认disabled；只有mock启用模拟支付，否则接口404，allowedActions仅允许取消。没有真实支付渠道或资金交易。
+
+验证脚本使用独立测试库，完成后仅按本次账号未取消的订单明细恢复预占库存；已取消订单不再恢复，删除夹具并停止验证进程。82项后端测试和60项实际运行检查，详见`docs/18-订单状态后端验证报告.md`。
