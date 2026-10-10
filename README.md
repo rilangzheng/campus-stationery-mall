@@ -86,3 +86,7 @@ npm run dev
 完整功能状态、使用流程及交付边界见[32-完整功能验收报告](docs/32-完整功能验收报告.md)。
 
 本地邮件测试：另开终端运行`python tools/dev_mailbox.py`；后端启动终端设置`$env:SMTP_ENABLED='true'`后运行`python tools/dev_backend.py run`。浏览器访问http://127.0.0.1:8025。默认30秒扫描，仅捕获本机邮件，未向真实邮箱投递。详见[邮件发送与重试](docs/31-邮件发送与重试验证报告.md)。
+
+## 部署准备
+
+已补齐Nginx、systemd、生产环境模板、备份脚本和白名单部署包工具；本地HTTPS反代14项检查通过。实际服务器、域名、真实邮箱与云部署仍未验收。见[部署操作](docs/33-部署准备与上线操作.md)与[准备验证](docs/34-部署准备验证报告.md)。运行`python tools/build_release.py`生成`.local/releases`内部署包；停止正在运行的JAR后执行，产物不上传Git。

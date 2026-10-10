@@ -1,0 +1,9 @@
+test_missing_frontend_fails (test_build_release.ReleaseTests.test_missing_frontend_fails) ... ok
+test_only_release_allowlist (test_build_release.ReleaseTests.test_only_release_allowlist) ... ok
+test_unexpected_frontend_file_fails (test_build_release.ReleaseTests.test_unexpected_frontend_file_fails) ... ok
+test_zip_files_readable_by_service_account (test_build_release.ReleaseTests.test_zip_files_readable_by_service_account) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.089s
+
+OK

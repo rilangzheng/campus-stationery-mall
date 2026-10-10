@@ -1,0 +1,6 @@
+{
+  "scope": "temporary dedicated MySQL account with fresh caching_sha2_password authentication cache; user removed afterward",
+  "before": "Public Key Retrieval is not allowed",
+  "after": "connected with allowPublicKeyRetrieval=true on loopback only",
+  "passed": true
+}

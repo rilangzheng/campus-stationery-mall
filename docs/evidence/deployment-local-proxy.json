@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-10",
+  "scope": "local official Windows Nginx 1.30.5 with temporarily trusted localhost test certificate, prod packaged JAR, private MySQL; read-only requests; no cloud deployment",
+  "nginxSyntax": "passed",
+  "secureCookie": "Secure; HttpOnly; SameSite=Lax",
+  "forwardedHttps": "HSTS present; incoming spoofed headers overwritten",
+  "checks": [
+    {
+      "path": "/products",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/admin/statistics",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/assets/index-BvuPNXKg.js",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/assets/index-CEKG05Mr.css",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/assets/missing.js",
+      "status": 404,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/api/products",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/api/categories",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/api/admin/orders",
+      "status": 401,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/api/absent",
+      "status": 401,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/media/products/00000000000000000000000000000000.png",
+      "status": 404,
+      "passed": true,
+      "protocol": "https"
+    },
+    {
+      "path": "/products?sort=test",
+      "status": 301,
+      "passed": true,
+      "protocol": "http"
+    }
+  ],
+  "systemd": "not executed on Windows",
+  "backup": "bash -n only, server backup/restore not executed",
+  "backendTests": {
+    "tests": 124,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "releaseToolTests": 4,
+  "nginxSource": "https://nginx.org/download/nginx-1.30.5.zip"
+}

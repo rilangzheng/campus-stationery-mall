@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-10",
+  "artifact": ".local\\releases\\20261010T072256431070Z-537ff608\\campus-stationery.zip",
+  "sha256": "dec0d99d80ae8e57eba6110e5ed83a04ce41cd4f7053509e5e4a8c4be2f7c826",
+  "fileCountWithoutManifest": 11,
+  "manifestFiles": [
+    {
+      "path": "backend/app.jar",
+      "bytes": 33781620,
+      "sha256": "c4ce65dcbc1d9ab85b66b183f705fcf3a7840f08a2d581fe7e38e58efdd02383"
+    },
+    {
+      "path": "deploy/backend.env.example",
+      "bytes": 991,
+      "sha256": "179f93237669b343cacc6f5c2c8622c031b050cdedc0e4ae3e7cb602dd214f1e"
+    },
+    {
+      "path": "deploy/nginx.conf.example",
+      "bytes": 1580,
+      "sha256": "0f9f3ef6b95bc954b73be9b9e01768493b8f019ef6263776d1770df1bed3bc54"
+    },
+    {
+      "path": "deploy/campus-stationery.service",
+      "bytes": 559,
+      "sha256": "0b7d301c4ec22e12b4bd520fee50229ab31a988a3f6a4b9a42eda6275dc2d732"
+    },
+    {
+      "path": "deploy/backup.sh",
+      "bytes": 1649,
+      "sha256": "07105b5d8ff1f33f2ea4a776029a5a115469630f89a1590963fe9307d72fd218"
+    },
+    {
+      "path": "database/001-schema.sql",
+      "bytes": 8952,
+      "sha256": "2725797777d864efaa76becccbadb1a51a946bc65b6cea985b4b6e8a1ab3a066"
+    },
+    {
+      "path": "database/002-demo-data.sql",
+      "bytes": 4545,
+      "sha256": "95cc5d3826e1c24cdf1d8a03f2dc03a9c124d569fa4c9acb9da5e711b4274f57"
+    },
+    {
+      "path": "docs/33-部署准备与上线操作.md",
+      "bytes": 7915,
+      "sha256": "598b5d52e375bc74a844a56ac85fb40e60218c3e7b416645ddbea17c26b75392"
+    },
+    {
+      "path": "frontend/assets/index-BvuPNXKg.js",
+      "bytes": 166692,
+      "sha256": "5436ae98afcdc2339452d756c608da844d6abe890817dd3a673123e79d70ff7a"
+    },
+    {
+      "path": "frontend/assets/index-CEKG05Mr.css",
+      "bytes": 14575,
+      "sha256": "fe456d4b5bccb39ade44a1c07f4304efc2791f1605d81eecbdb64dbe7e84a47c"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 443,
+      "sha256": "b0b011032bf0e06538ad60a1ab0c5b05c1b5a981b8f75158bedb07f550d970e4"
+    }
+  ],
+  "sourceCommit": "537ff608a16de11f5f4a936851882a596006e1a2",
+  "workingTreeDirtyAtBuild": true,
+  "verification": "full default build completed before final packaging; --from-built reused freshly verified backend/frontend after template and ZIP permission corrections",
+  "zipPermissions": "Linux regular files 0644",
+  "checks": [
+    "zip opened successfully",
+    "every manifest SHA256 matched",
+    "no credentials/data/cache/dependency directories",
+    "prod JAR present",
+    "corrected loopback MySQL template present"
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Campus stationery course mall
+After=network.target
+
+[Service]
+Type=simple
+User=campus-mall
+Group=campus-mall
+WorkingDirectory=/opt/campus-stationery/current
+EnvironmentFile=/etc/campus-stationery/backend.env
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -Xms128m -Xmx512m -jar /opt/campus-stationery/current/backend/app.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/campus-stationery
+
+[Install]
+WantedBy=multi-user.target
