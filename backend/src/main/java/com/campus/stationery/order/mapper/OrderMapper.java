@@ -25,6 +25,7 @@ public interface OrderMapper {
     List<OrderRow> listOwn(@Param("userId") long userId,@Param("query") OrderQuery query);
     int markPaid(@Param("id") long id,@Param("now") LocalDateTime now);
     int markCancelled(@Param("id") long id,@Param("now") LocalDateTime now);
+    int markCompleted(@Param("id") long id,@Param("now") LocalDateTime now);
     int restoreStock(@Param("productId") long productId,@Param("quantity") int quantity,@Param("now") LocalDateTime now);
     Product lockProduct(long productId);
     Integer lockCartQuantity(@Param("userId") long userId,@Param("productId") long productId);

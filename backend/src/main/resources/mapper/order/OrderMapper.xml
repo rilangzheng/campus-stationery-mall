@@ -20,6 +20,7 @@
   <select id="listOwn" resultType="com.campus.stationery.order.model.OrderRow">SELECT * FROM orders <include refid="ownFilter"/> ORDER BY created_at DESC,id DESC LIMIT #{query.size} OFFSET #{query.offset}</select>
   <update id="markPaid">UPDATE orders SET status='PAID',payment_method='MOCK',paid_at=#{now},updated_at=#{now} WHERE id=#{id} AND status='PENDING_PAYMENT'</update>
   <update id="markCancelled">UPDATE orders SET status='CANCELLED',cancelled_at=#{now},updated_at=#{now} WHERE id=#{id} AND status='PENDING_PAYMENT'</update>
+  <update id="markCompleted">UPDATE orders SET status='COMPLETED',completed_at=#{now},updated_at=#{now} WHERE id=#{id} AND status='SHIPPED'</update>
   <update id="restoreStock">UPDATE product SET stock=stock+#{quantity},updated_at=#{now} WHERE id=#{productId} AND stock &lt;= 1000000-#{quantity}</update>
   <select id="lockProduct" resultType="com.campus.stationery.catalog.model.Product" flushCache="true" useCache="false">SELECT * FROM product WHERE id=#{productId} FOR UPDATE</select>
   <select id="lockCartQuantity" resultType="int" flushCache="true" useCache="false">SELECT quantity FROM cart_item WHERE user_id=#{userId} AND product_id=#{productId} FOR UPDATE</select>

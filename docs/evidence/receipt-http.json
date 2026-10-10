@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-10",
+  "scope": "packaged backend and dedicated MySQL; disposable order fixtures",
+  "checks": [
+    {
+      "name": "unpaid rejected",
+      "path": "/api/orders/10/confirm-receipt",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "paid rejected",
+      "path": "/api/orders/12/confirm-receipt",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "UI order shipped by admin",
+      "path": "/api/admin/orders/12/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "missing CSRF",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "admin forbidden",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "guest unauthorized",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "invalid action body",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "invalid action body",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "missing order",
+      "path": "/api/orders/9223372036854775807/confirm-receipt",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "confirm shipped receipt",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "repeat receipt",
+      "path": "/api/orders/11/confirm-receipt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "completed filter",
+      "path": "/api/orders?status=COMPLETED",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "admin sees completion",
+      "path": "/api/admin/orders/11",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "repeat shipment after completion",
+      "path": "/api/admin/orders/11/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "stock preserved",
+      "path": "/api/admin/products/123",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "customer logout",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "admin logout",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    }
+  ]
+}

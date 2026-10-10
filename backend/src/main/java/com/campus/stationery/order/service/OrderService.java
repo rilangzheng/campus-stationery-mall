@@ -145,7 +145,20 @@ public class OrderService {
         var notification=task==null?null:new AdminOrderDetail.Notification(task.id.toString(),task.type,task.status,task.attempts,task.recipient,date(task.nextAttemptAt),date(task.processingStartedAt),date(task.sentAt),task.lastError,date(task.updatedAt));
         return new AdminOrderDetail(response(row,adminActions(row)),com.campus.stationery.auth.dto.UserResponse.from(mapper.customer(row.userId)),notification);
     }
-    private List<String> actions(OrderRow row){return "PENDING_PAYMENT".equals(row.status)?mockEnabled?List.of("MOCK_PAYMENT","CANCEL"):List.of("CANCEL"):List.of();}
+    @Transactional
+    public OrderDetail confirmReceipt(long userId,long id){
+        var order=mapper.lockOwn(userId,id);if(order==null)throw missing();
+        if("COMPLETED".equals(order.status))return response(order);
+        if(!"SHIPPED".equals(order.status))throw invalidState();
+        var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        if(mapper.markCompleted(id,now)!=1)throw invalidState();
+        order.status="COMPLETED";order.completedAt=now;order.updatedAt=now;
+        return response(order);
+    }
+    private List<String> actions(OrderRow row){
+        if("SHIPPED".equals(row.status))return List.of("CONFIRM_RECEIPT");
+        return "PENDING_PAYMENT".equals(row.status)?mockEnabled?List.of("MOCK_PAYMENT","CANCEL"):List.of("CANCEL"):List.of();
+    }
     private String hash(SortedMap<Long,Integer> quantities,CreateOrderRequest.Receiver receiver) {
         // 明确字段顺序、ID十进制规范化、UTF-8紧凑JSON；不包含价格或邮箱。
         var items=quantities.entrySet().stream().map(e->{

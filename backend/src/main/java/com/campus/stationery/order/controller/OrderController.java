@@ -25,4 +25,5 @@ public class OrderController {
     }
     @PostMapping("/{id}/mock-payment") public OrderDetail pay(@AuthenticationPrincipal AppPrincipal user,@PathVariable String id,@RequestBody EmptyOrderAction body){return service.mockPayment(user.id(),IdParser.positive(id,"id"));}
     @PostMapping("/{id}/cancel") public OrderDetail cancel(@AuthenticationPrincipal AppPrincipal user,@PathVariable String id,@RequestBody EmptyOrderAction body){return service.cancel(user.id(),IdParser.positive(id,"id"));}
+    @PostMapping("/{id}/confirm-receipt") public OrderDetail confirmReceipt(@AuthenticationPrincipal AppPrincipal user,@PathVariable String id,@RequestBody EmptyOrderAction body){return service.confirmReceipt(user.id(),IdParser.positive(id,"id"));}
 }
