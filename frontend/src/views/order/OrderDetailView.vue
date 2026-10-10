@@ -1,0 +1,37 @@
+<script setup>
+import {ref,watch,onBeforeUnmount} from 'vue'
+import {useRoute} from 'vue-router'
+import {auth} from '../../stores/auth.js'
+import {getOrder} from '../../api/orders.js'
+const route=useRoute(),order=ref(null),loading=ref(false),error=ref('')
+const statuses={PENDING_PAYMENT:'待付款',PAID:'待发货',SHIPPED:'已发货',COMPLETED:'已完成',CANCELLED:'已取消'}
+const time=value=>new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+let controller
+async function load(){
+  controller?.abort();const current=controller=new AbortController();const owner=auth.state.user?.id
+  order.value=null;error.value='';loading.value=true
+  try{const data=await getOrder(route.params.id,current.signal);if(!current.signal.aborted && auth.state.user?.id===owner)order.value=data}
+  catch(e){if(!current.signal.aborted)error.value=e.status===404?'订单不存在，或你没有权限查看此订单。':e.message}
+  finally{if(!current.signal.aborted)loading.value=false}
+}
+watch([()=>auth.state.user?.id,()=>route.params.id],()=>{
+  controller?.abort();order.value=null;error.value='';loading.value=false
+  if(auth.state.user?.role==='CUSTOMER')load()
+},{immediate:true})
+onBeforeUnmount(()=>controller?.abort())
+</script>
+<template>
+<section class="order-page"><div class="cart-heading"><div><h1>订单详情</h1><p>查看本次购买的商品与收货信息。</p></div><RouterLink to="/products">继续选购 →</RouterLink></div>
+  <div v-if="!auth.state.ready||auth.state.loading" class="state" role="status">正在恢复登录状态…</div>
+  <div v-else-if="!auth.state.user" class="state"><h2>登录后查看本人订单</h2><RouterLink class="register-link" :to="{path:'/login',query:{next:route.fullPath}}">前往登录</RouterLink></div>
+  <div v-else-if="auth.state.user.role!=='CUSTOMER'" class="state">该页面仅供顾客查看本人订单。</div>
+  <template v-else>
+    <p v-if="error" class="form-error" role="alert">{{error}} <button class="text-button" @click="load">重新加载</button></p>
+    <div v-if="loading" class="state" role="status">正在加载订单…</div>
+    <template v-else-if="order"><div class="order-status"><span class="status-pill">{{statuses[order.status]||order.status}}</span><h2>订单已保存</h2><p>订单号：<span class="order-number">{{order.orderNo}}</span></p><p>创建时间：{{time(order.createdAt)}}</p><p v-if="order.status==='PENDING_PAYMENT'" class="order-note">模拟支付功能将在下一步接入，目前订单尚未付款。</p></div>
+      <div class="order-layout"><section class="receiver-panel"><h2>收货信息</h2><p>{{order.receiver.name}} · {{order.receiver.phone}}</p><p>{{order.receiver.address}}</p><p class="order-note">通知邮箱：{{order.notificationEmail}}</p><RouterLink to="/cart">返回购物车 →</RouterLink></section>
+      <section class="order-preview"><h2>订单商品快照</h2><article v-for="item in order.items" :key="item.id" class="order-line"><div><h3>{{item.productName}}</h3><p>{{item.specification}}</p><p>¥{{item.unitPrice}} × {{item.quantity}}</p></div><strong>¥{{item.lineTotal}}</strong></article><div class="order-total"><span>订单总额</span><strong>¥{{order.totalAmount}}</strong></div></section></div>
+    </template>
+  </template>
+</section>
+</template>

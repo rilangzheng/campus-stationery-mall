@@ -1,8 +1,11 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { auth } from './stores/auth.js'
 const router=useRouter(), logoutError=ref('')
+watch(()=>auth.state.user?.id,(id,previous)=>{
+  if(previous&&previous!==id){try{window.sessionStorage.removeItem('stationery.checkout.'+previous)}catch{}}
+})
 async function logout() {
   logoutError.value=''
   try {await auth.logout();await router.replace('/products')}

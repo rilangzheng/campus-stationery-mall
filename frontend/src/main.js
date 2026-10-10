@@ -4,4 +4,5 @@ import router from './router/index.js'
 import './style.css'
 import './auth.css'
 import './cart.css'
+import './order.css'
 createApp(App).use(router).mount('#app')
