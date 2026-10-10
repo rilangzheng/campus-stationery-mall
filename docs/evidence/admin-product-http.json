@@ -1,0 +1,205 @@
+{
+  "scope": "packaged backend and dedicated local MySQL; disposable product, users and order",
+  "checks": [
+    {
+      "name": "anonymous admin list",
+      "path": "/api/admin/products",
+      "method": "GET",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "all 18 products",
+      "path": "/api/admin/products",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "off sale list",
+      "path": "/api/admin/products?status=OFF_SALE",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "second page",
+      "path": "/api/admin/products?page=2",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "create default off sale",
+      "path": "/api/admin/products",
+      "method": "POST",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "off sale publicly hidden",
+      "path": "/api/products/119",
+      "method": "GET",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "stock and on sale",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "public exact price",
+      "path": "/api/products/119",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "keyword filter",
+      "path": "/api/admin/products?keyword=88ab4f76",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "reject numeric price",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject image path",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject missing expected stock",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject missing csrf",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "customer admin access",
+      "path": "/api/admin/products",
+      "method": "GET",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "customer cart add",
+      "path": "/api/cart/items",
+      "method": "POST",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "customer order",
+      "path": "/api/orders",
+      "method": "POST",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "stale stock refuses all fields",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "fresh admin detail",
+      "path": "/api/admin/products/119",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "metadata change without stock",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "order keeps snapshot",
+      "path": "/api/orders/5",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "cancel restores off sale stock",
+      "path": "/api/orders/5/cancel",
+      "method": "POST",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "stock restored",
+      "path": "/api/admin/products/119",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "restore fixture for UI",
+      "path": "/api/admin/products/119",
+      "method": "PATCH",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "admin logout",
+      "path": "/api/auth/logout",
+      "method": "POST",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "customer logout",
+      "path": "/api/auth/logout",
+      "method": "POST",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    }
+  ]
+}

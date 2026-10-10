@@ -27,4 +27,27 @@
         JOIN category c ON c.id = p.category_id
         WHERE p.id = #{id} AND p.status = 'ON_SALE'
     </select>
+    <sql id="adminFilters">
+        <where>
+            <if test="status != null">p.status=#{status}</if>
+            <if test="categoryId != null">AND p.category_id=#{categoryId}</if>
+            <if test="pattern != null">AND (p.name LIKE #{pattern} ESCAPE '!' OR p.specification LIKE #{pattern} ESCAPE '!')</if>
+        </where>
+    </sql>
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM product p <include refid="adminFilters"/></select>
+    <select id="findAll" resultType="com.campus.stationery.catalog.model.Product">
+        SELECT <include refid="productColumns"/> FROM product p JOIN category c ON c.id=p.category_id
+        <include refid="adminFilters"/> ORDER BY p.created_at DESC,p.id DESC LIMIT #{size} OFFSET #{offset}
+    </select>
+    <select id="findById" resultType="com.campus.stationery.catalog.model.Product">
+        SELECT <include refid="productColumns"/> FROM product p JOIN category c ON c.id=p.category_id WHERE p.id=#{id}
+    </select>
+    <select id="lockById" resultType="com.campus.stationery.catalog.model.Product" flushCache="true" useCache="false">SELECT * FROM product WHERE id=#{id} FOR UPDATE</select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product(category_id,name,specification,description,image_path,price,stock,status,created_at,updated_at)
+        VALUES(#{categoryId},#{name},#{specification},#{description},#{imagePath},#{price},#{stock},#{status},NOW(3),NOW(3))
+    </insert>
+    <update id="update">
+        UPDATE product SET category_id=#{categoryId},name=#{name},specification=#{specification},description=#{description},image_path=#{imagePath},price=#{price},stock=#{stock},status=#{status},updated_at=NOW(3) WHERE id=#{id}
+    </update>
 </mapper>

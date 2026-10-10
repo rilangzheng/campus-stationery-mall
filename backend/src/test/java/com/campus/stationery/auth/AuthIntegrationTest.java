@@ -104,7 +104,7 @@ class AuthIntegrationTest {
                 "authstudent", "authstudent@example.com", encoder.encode("TestPass123!"));
         var logged=login(c);
         mvc.perform(get("/api/auth/me").session(logged.session())).andExpect(status().isOk()).andExpect(jsonPath("$.role").value("ADMIN"));
-        mvc.perform(get("/api/admin/products").session(logged.session())).andExpect(status().isNotFound()); // 通过角色检查，业务尚未实现
+        mvc.perform(get("/api/admin/products").session(logged.session())).andExpect(status().isOk()).andExpect(jsonPath("$.total").value(18)); // 管理商品接口现已实现
         mvc.perform(get("/api/cart/items").session(logged.session())).andExpect(status().isForbidden());
     }
     @Test void authenticationErasesCredentialsAndFailedLoginStaysAnonymous() throws Exception {
