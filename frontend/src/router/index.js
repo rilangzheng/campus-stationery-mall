@@ -8,6 +8,8 @@ import OrderDetailView from '../views/order/OrderDetailView.vue'
 import OrdersView from '../views/order/OrdersView.vue'
 import CategoriesView from '../views/admin/CategoriesView.vue'
 import ProductsView from '../views/admin/ProductsView.vue'
+import AdminOrdersView from '../views/admin/OrdersView.vue'
+import AdminOrderDetailView from '../views/admin/OrderDetailView.vue'
 export default createRouter({history:createWebHistory(), routes:[
   {path:'/', redirect:'/products'},
   {path:'/products', component:CatalogView},
@@ -20,5 +22,7 @@ export default createRouter({history:createWebHistory(), routes:[
   {path:'/orders',component:OrdersView},
   {path:'/admin/categories',component:CategoriesView},
   {path:'/admin/products',component:ProductsView},
+  {path:'/admin/orders',component:AdminOrdersView},
+  {path:'/admin/orders/:id',component:AdminOrderDetailView},
   {path:'/:pathMatch(.*)*', component:{template:'<section class="state"><h1>页面不存在</h1><RouterLink to="/products">返回商品列表</RouterLink></section>'}}
 ], scrollBehavior:()=>({top:0})})
