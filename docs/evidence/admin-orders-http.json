@@ -1,0 +1,202 @@
+{
+  "date": "2026-10-10",
+  "scope": "packaged backend and dedicated campus_stationery MySQL; disposable users, product and three orders",
+  "checks": [
+    {
+      "name": "guest list",
+      "path": "/api/admin/orders",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "customer admin list",
+      "path": "/api/admin/orders",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "create disposable product",
+      "path": "/api/admin/products",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "cart 0",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "order 0",
+      "path": "/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "cart 1",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "order 1",
+      "path": "/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "cart 2",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "order 2",
+      "path": "/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "unpaid cannot ship",
+      "path": "/api/admin/orders/7/ship",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "mock payment 8",
+      "path": "/api/orders/8/mock-payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "mock payment 9",
+      "path": "/api/orders/9/mock-payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "missing CSRF",
+      "path": "/api/admin/orders/8/ship",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "customer cannot ship",
+      "path": "/api/admin/orders/8/ship",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "unknown action field",
+      "path": "/api/admin/orders/8/ship",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "admin pending detail",
+      "path": "/api/admin/orders/8",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "shipment",
+      "path": "/api/admin/orders/8/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "repeat shipment",
+      "path": "/api/admin/orders/8/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "customer sees shipped",
+      "path": "/api/orders/8",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "stock unchanged by shipment",
+      "path": "/api/admin/products/122",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "exact order number",
+      "path": "/api/admin/orders?orderNo=1ca3ea15b358460e8a70185cabdb3759",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "inclusive date filter",
+      "path": "/api/admin/orders?startDate=2026-10-10&endDate=2026-10-10&orderNo=1ca3ea15b358460e8a70185cabdb3759",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "invalid dates",
+      "path": "/api/admin/orders?startDate=2026-02-30&endDate=2026-03-01",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "missing date pair",
+      "path": "/api/admin/orders?startDate=2026-10-10",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "unknown filter",
+      "path": "/api/admin/orders?userId=1",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "missing order",
+      "path": "/api/admin/orders/9223372036854775807",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "admin logout",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "customer logout",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    }
+  ]
+}

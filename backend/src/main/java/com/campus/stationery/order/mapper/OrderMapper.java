@@ -10,6 +10,14 @@ import org.apache.ibatis.annotations.*;
 @Mapper
 public interface OrderMapper {
     String lockUserEmail(long userId);
+    OrderRow findAdmin(long id);
+    OrderRow lockAdmin(long id);
+    long countAdmin(com.campus.stationery.order.dto.AdminOrderQuery query);
+    List<OrderRow> listAdmin(com.campus.stationery.order.dto.AdminOrderQuery query);
+    com.campus.stationery.auth.model.UserAccount customer(long userId);
+    NotificationRow notification(long orderId);
+    int markShipped(@Param("id") long id,@Param("now") LocalDateTime now);
+    int insertShipment(@Param("order") OrderRow order,@Param("now") LocalDateTime now);
     OrderRow lockByKey(@Param("userId") long userId,@Param("key") String key);
     OrderRow findOwn(@Param("userId") long userId,@Param("id") long id);
     OrderRow lockOwn(@Param("userId") long userId,@Param("id") long id);

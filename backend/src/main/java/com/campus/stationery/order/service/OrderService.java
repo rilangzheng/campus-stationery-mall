@@ -118,6 +118,33 @@ public class OrderService {
         return response(order);
     }
     private static BusinessException invalidState(){return conflict("INVALID_ORDER_STATE","当前订单状态不允许此操作");}
+    @Transactional(readOnly=true)
+    public PageResponse<OrderSummary> adminList(AdminOrderQuery query){
+        long total=mapper.countAdmin(query);
+        var rows=mapper.listAdmin(query).stream().map(row->new OrderSummary(row.id.toString(),row.orderNo,row.status,money(row.totalAmount),row.paymentMethod,
+            date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),adminActions(row))).toList();
+        return new PageResponse<>(rows,total,query.page(),query.size());
+    }
+    @Transactional(readOnly=true)
+    public AdminOrderDetail adminDetail(long id){var row=mapper.findAdmin(id);if(row==null)throw missing();return adminResponse(row);}
+    // 同订单行锁串行化发货；状态与唯一通知任务在同一个事务中提交。
+    @Transactional
+    public AdminOrderDetail ship(long id){
+        var row=mapper.lockAdmin(id);if(row==null)throw missing();
+        if(Set.of("SHIPPED","COMPLETED").contains(row.status))return adminResponse(row);
+        if(!"PAID".equals(row.status))throw invalidState();
+        var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        if(mapper.markShipped(id,now)!=1)throw invalidState();
+        mapper.insertShipment(row,now);
+        row.status="SHIPPED";row.shippedAt=now;row.updatedAt=now;
+        return adminResponse(row);
+    }
+    private List<String> adminActions(OrderRow row){return "PAID".equals(row.status)?List.of("SHIP"):List.of();}
+    private AdminOrderDetail adminResponse(OrderRow row){
+        var task=mapper.notification(row.id);
+        var notification=task==null?null:new AdminOrderDetail.Notification(task.id.toString(),task.type,task.status,task.attempts,task.recipient,date(task.nextAttemptAt),date(task.processingStartedAt),date(task.sentAt),task.lastError,date(task.updatedAt));
+        return new AdminOrderDetail(response(row,adminActions(row)),com.campus.stationery.auth.dto.UserResponse.from(mapper.customer(row.userId)),notification);
+    }
     private List<String> actions(OrderRow row){return "PENDING_PAYMENT".equals(row.status)?mockEnabled?List.of("MOCK_PAYMENT","CANCEL"):List.of("CANCEL"):List.of();}
     private String hash(SortedMap<Long,Integer> quantities,CreateOrderRequest.Receiver receiver) {
         // 明确字段顺序、ID十进制规范化、UTF-8紧凑JSON；不包含价格或邮箱。
@@ -130,10 +157,13 @@ public class OrderService {
         catch(Exception ex) {throw new IllegalStateException("订单摘要生成失败",ex);}
     }
     private OrderDetail response(OrderRow row) {
+        return response(row,actions(row));
+    }
+    private OrderDetail response(OrderRow row,List<String> allowed) {
         var lines=mapper.items(row.id).stream().map(line->new OrderDetail.Item(line.id.toString(),line.productId.toString(),line.productName,line.specification,
                 money(line.unitPrice),line.quantity,money(line.lineTotal))).toList();
         return new OrderDetail(row.id.toString(),row.orderNo,row.status,money(row.totalAmount),row.paymentMethod,
-                date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),actions(row),
+                date(row.createdAt),date(row.paidAt),date(row.shippedAt),date(row.completedAt),date(row.cancelledAt),allowed,
                 new CreateOrderRequest.Receiver(row.receiverName,row.receiverPhone,row.receiverAddress),row.notificationEmail,lines);
     }
     private static OffsetDateTime date(LocalDateTime value) {return value==null?null:value.atOffset(ZoneOffset.ofHours(8));}
