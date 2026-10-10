@@ -8,4 +8,10 @@ import java.util.List;
 @Mapper
 public interface CategoryMapper {
     List<Category> findAll();
+    Category findById(long id);
+    Category lockById(long id);
+    void insert(Category category);
+    void update(Category category);
+    int countProducts(long id);
+    void delete(long id);
 }

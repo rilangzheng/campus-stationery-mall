@@ -6,4 +6,18 @@
         SELECT id, name, sort_order, created_at, updated_at
         FROM category ORDER BY sort_order ASC, id ASC
     </select>
+    <select id="findById" resultType="com.campus.stationery.catalog.model.Category">
+        SELECT id,name,sort_order,created_at,updated_at FROM category WHERE id=#{id}
+    </select>
+    <select id="lockById" resultType="com.campus.stationery.catalog.model.Category" flushCache="true" useCache="false">
+        SELECT id,name,sort_order,created_at,updated_at FROM category WHERE id=#{id} FOR UPDATE
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO category(name,sort_order,created_at,updated_at) VALUES(#{name},#{sortOrder},NOW(3),NOW(3))
+    </insert>
+    <update id="update">
+        UPDATE category SET name=#{name},sort_order=#{sortOrder},updated_at=NOW(3) WHERE id=#{id}
+    </update>
+    <select id="countProducts" resultType="int">SELECT COUNT(*) FROM product WHERE category_id=#{id}</select>
+    <delete id="delete">DELETE FROM category WHERE id=#{id}</delete>
 </mapper>

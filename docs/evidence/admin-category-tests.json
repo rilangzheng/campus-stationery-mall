@@ -1,0 +1,61 @@
+{
+  "tests": 87,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "command": "python tools/dev_backend.py test",
+  "suites": [
+    {
+      "name": "com.campus.stationery.auth.AuthIntegrationTest",
+      "tests": 12
+    },
+    {
+      "name": "com.campus.stationery.cart.CartConcurrencyTest",
+      "tests": 2
+    },
+    {
+      "name": "com.campus.stationery.cart.CartIntegrationTest",
+      "tests": 13
+    },
+    {
+      "name": "com.campus.stationery.catalog.AdminCategoryTest",
+      "tests": 5
+    },
+    {
+      "name": "com.campus.stationery.catalog.CatalogIntegrationTest",
+      "tests": 27
+    },
+    {
+      "name": "com.campus.stationery.config.DatabaseBootstrapTest",
+      "tests": 1
+    },
+    {
+      "name": "com.campus.stationery.config.FoundationWebTest",
+      "tests": 6
+    },
+    {
+      "name": "com.campus.stationery.config.JsonContractTest",
+      "tests": 3
+    },
+    {
+      "name": "com.campus.stationery.order.MockPaymentDisabledTest",
+      "tests": 1
+    },
+    {
+      "name": "com.campus.stationery.order.OrderConcurrencyTest",
+      "tests": 3
+    },
+    {
+      "name": "com.campus.stationery.order.OrderIntegrationTest",
+      "tests": 6
+    },
+    {
+      "name": "com.campus.stationery.order.OrderLifecycleConcurrencyTest",
+      "tests": 3
+    },
+    {
+      "name": "com.campus.stationery.order.OrderLifecycleTest",
+      "tests": 5
+    }
+  ]
+}

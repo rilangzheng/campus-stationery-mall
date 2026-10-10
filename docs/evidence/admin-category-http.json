@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "name": "anonymous list",
+      "path": "/api/admin/categories",
+      "method": "GET",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "admin login",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "admin list",
+      "path": "/api/admin/categories",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "create",
+      "path": "/api/admin/categories",
+      "method": "POST",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "path": "/api/admin/categories",
+      "method": "POST",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "patch",
+      "path": "/api/admin/categories/10",
+      "method": "PATCH",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "public read",
+      "path": "/api/categories",
+      "method": "GET",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "delete existing",
+      "path": "/api/admin/categories/1",
+      "method": "DELETE",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "strict null",
+      "path": "/api/admin/categories/10",
+      "method": "PATCH",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "missing csrf",
+      "path": "/api/admin/categories",
+      "method": "POST",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "delete empty",
+      "path": "/api/admin/categories/10",
+      "method": "DELETE",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "missing category",
+      "path": "/api/admin/categories/10",
+      "method": "DELETE",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "logout",
+      "path": "/api/auth/logout",
+      "method": "POST",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "customer login",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "customer list",
+      "path": "/api/admin/categories",
+      "method": "GET",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    }
+  ],
+  "scope": "packaged backend against dedicated local MySQL; temporary fixtures",
+  "credentialsSaved": false
+}
