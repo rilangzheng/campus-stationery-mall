@@ -1,0 +1,40 @@
+{
+  "serviceState": "active",
+  "bootState": "enabled",
+  "checks": [
+    {
+      "name": "categories",
+      "httpStatus": 200,
+      "expectedCount": 5,
+      "actualCount": 5,
+      "passed": true
+    },
+    {
+      "name": "products",
+      "httpStatus": 200,
+      "expectedCount": 16,
+      "actualCount": 16,
+      "passed": true
+    }
+  ],
+  "date": "2026-10-11",
+  "source": "direct SSH execution and loopback HTTP checks",
+  "releaseCommit": "5efee63aef2049af2c14c07db483849a0ce1d1d3",
+  "releaseSha256": "565bd08e99e5ecf842d4be92722112293d0a94cd6b9face9305678d583adfe80",
+  "databaseCounts": {
+    "category": 5,
+    "product": 18
+  },
+  "appDatabaseGrants": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+  ],
+  "listener": "loopback 127.0.0.1:18080",
+  "limitations": [
+    "Public website and HTTPS not configured",
+    "Production authentication and order flow not verified",
+    "Boot enablement verified; server reboot not performed"
+  ]
+}

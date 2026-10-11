@@ -14,4 +14,4 @@
 
 用户在已登录的 ubuntu 服务器终端创建 ~/.ssh，权限 700，将本次聊天提供的公钥追加到 ~/.ssh/authorized_keys，权限 600。不覆盖已有 authorized_keys，不关闭密码登录，不更改 SSH 服务配置。Linux 公钥追加方式为 printf '%s\n' '实际公钥' >> ~/.ssh/authorized_keys。
 
-公钥安装和密钥登录尚未获得实际验证。用户完成添加后，助手将用专用密钥、批处理认证和已知主机校验进行只读登录检查，再读取当前服务和接口状态。私钥无需放到服务器，也不能将密码写入文档或命令参数。
+用户确认公钥已添加后，助手通过专用密钥、IdentitiesOnly=yes、BatchMode=yes 和 StrictHostKeyChecking=yes 实际登录成功，whoami 返回 ubuntu；sudo -n true 成功。未读取或上传私钥、未接收服务器密码。
