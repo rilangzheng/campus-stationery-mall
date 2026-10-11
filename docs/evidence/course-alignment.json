@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-10-11T05:23:24.604762+00:00",
+  "scope": "课程文件与本地源码静态对照，以及5项公网只读HTTP检查；未复跑全部业务或浏览器移动端验收",
+  "courseFiles": [
+    {
+      "path": "ch1.html",
+      "sha256": "02020f1f9c47680f9b9663d642fb9b34a0ee96c1e4cf2fd89ffe6e3783a4cf1d"
+    },
+    {
+      "path": "ch1_2.html",
+      "sha256": "c08fbf20ce24502fab6b6ff72d2afeb435b2b275365e848a8974f32136318a14"
+    },
+    {
+      "path": "ch2.html",
+      "sha256": "9d1a1eb0e813bd791f5c8379359c6e765975fb7aea965656aa3180e69dcef595"
+    },
+    {
+      "path": "mvc.html",
+      "sha256": "09403f50984f3468c211b7320e10c30d5af517acb89a21e40fd0bc667a7fd6f6"
+    },
+    {
+      "path": "webserver.html",
+      "sha256": "094ffab7feb1b30af80956ba938b493ca478165162bd08f82cc3eac6b320f9ce"
+    }
+  ],
+  "httpChecks": [
+    {
+      "name": "正式商品页面",
+      "path": "/products",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "contentType": "text/html",
+      "passed": true
+    },
+    {
+      "name": "中文关键词搜索",
+      "path": "/api/products?keyword=%E7%AC%94",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "非法页码拒绝",
+      "path": "/api/products?page=0",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "不存在商品",
+      "path": "/api/products/99999999999999",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "未登录查询身份",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "contentType": "application/json;charset=UTF-8",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
