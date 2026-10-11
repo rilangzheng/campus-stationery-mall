@@ -1,0 +1,523 @@
+{
+  "timestamp": "2026-10-11T04:57:40.539412+00:00",
+  "baseUrl": "https://mall.leozlab.cn",
+  "scope": "真实公网 HTTPS/API 与数据库验收；不等同于浏览器点击验收",
+  "checks": [
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "注册临时顾客",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "注册后仍未登录",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "注册临时顾客",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "注册后仍未登录",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "注册临时顾客",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "注册后仍未登录",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "HTTPS 会话 Secure/HttpOnly/SameSite=Lax",
+      "passed": true
+    },
+    {
+      "name": "登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "HTTPS 会话 Secure/HttpOnly/SameSite=Lax",
+      "passed": true
+    },
+    {
+      "name": "登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "获取当前 CSRF",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "HTTPS 会话 Secure/HttpOnly/SameSite=Lax",
+      "passed": true
+    },
+    {
+      "name": "顾客禁止管理接口",
+      "method": "GET",
+      "path": "/api/admin/products",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "创建临时分类",
+      "method": "POST",
+      "path": "/api/admin/categories",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "创建临时商品",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "加入购物车",
+      "method": "POST",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "不能读取他人购物车项进行修改",
+      "method": "PATCH",
+      "path": "/api/cart/items/1",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "合并购物车数量",
+      "method": "POST",
+      "path": "/api/cart/items",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "修改数量",
+      "method": "PATCH",
+      "path": "/api/cart/items/1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "写操作禁止缺失 CSRF",
+      "method": "DELETE",
+      "path": "/api/cart/items/1",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "删除购物车项",
+      "method": "DELETE",
+      "path": "/api/cart/items/1",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "删除后购物车为空",
+      "method": "GET",
+      "path": "/api/cart/items",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "可售库存=10",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "准备下单商品",
+      "method": "POST",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "创建待付款订单",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "重复请求返回同一订单",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "下单后购物车清空",
+      "method": "GET",
+      "path": "/api/cart/items",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "相同幂等键禁止变更内容",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "可售库存=8",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "禁止查看他人订单",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "禁止支付他人订单",
+      "method": "POST",
+      "path": "/api/orders/1/mock-payment",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "取消待付款订单",
+      "method": "POST",
+      "path": "/api/orders/1/cancel",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "重复取消不重复恢复库存",
+      "method": "POST",
+      "path": "/api/orders/1/cancel",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "可售库存=10",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "已取消订单禁止付款",
+      "method": "POST",
+      "path": "/api/orders/1/mock-payment",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "准备下单商品",
+      "method": "POST",
+      "path": "/api/cart/items",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "创建待付款订单",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "重复请求返回同一订单",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "下单后购物车清空",
+      "method": "GET",
+      "path": "/api/cart/items",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "相同幂等键禁止变更内容",
+      "method": "POST",
+      "path": "/api/orders",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "可售库存=8",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "模拟支付",
+      "method": "POST",
+      "path": "/api/orders/2/mock-payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "重复支付保持同一结果",
+      "method": "POST",
+      "path": "/api/orders/2/mock-payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "可售库存=8",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "已付款订单禁止取消",
+      "method": "POST",
+      "path": "/api/orders/2/cancel",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "发货前禁止确认收货",
+      "method": "POST",
+      "path": "/api/orders/2/confirm-receipt",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "管理员发货并创建待发送通知",
+      "method": "POST",
+      "path": "/api/admin/orders/2/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "重复发货保持同一通知任务",
+      "method": "POST",
+      "path": "/api/admin/orders/2/ship",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "禁止确认他人收货",
+      "method": "POST",
+      "path": "/api/orders/2/confirm-receipt",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "name": "顾客确认收货",
+      "method": "POST",
+      "path": "/api/orders/2/confirm-receipt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "重复确认保持同一完成时间",
+      "method": "POST",
+      "path": "/api/orders/2/confirm-receipt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "可售库存=8",
+      "method": "GET",
+      "path": "/api/products/119",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "数据库确认 COMPLETED/MOCK 与单一通知任务",
+      "passed": true
+    },
+    {
+      "name": "退出",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "退出后身份失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "退出",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "退出后身份失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "退出",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "passed": true
+    },
+    {
+      "name": "退出后身份失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    }
+  ],
+  "cleanupPassed": true,
+  "passed": true,
+  "smtpEnabled": false,
+  "baselineCounts": [
+    "0",
+    "18"
+  ],
+  "businessPassed": true,
+  "afterCounts": [
+    "0",
+    "18"
+  ]
+}
