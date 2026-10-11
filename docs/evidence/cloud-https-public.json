@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-11",
+  "domain": "mall.leozlab.cn",
+  "source": "direct public HTTPS from development machine with normal certificate-chain and hostname validation",
+  "tlsVersion": "TLSv1.3",
+  "certificateExpires": "Jan  9 03:43:34 2027 GMT",
+  "checks": [
+    {
+      "path": "/products",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/categories",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "count": 5
+    },
+    {
+      "path": "/api/products?page=1&size=1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "total": 16
+    },
+    {
+      "path": "/api/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/assets/missing.js",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/media/products/missing.png",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "cookieAttributes": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "path": "/assets/index-BvuPNXKg.js",
+      "actualStatus": 200,
+      "cacheImmutable": true,
+      "passed": true
+    },
+    {
+      "path": "/assets/index-CEKG05Mr.css",
+      "actualStatus": 200,
+      "cacheImmutable": true,
+      "passed": true
+    },
+    {
+      "name": "HTTP to HTTPS redirect",
+      "actualStatus": 301,
+      "passed": true
+    }
+  ],
+  "cloudFirewall": "user reports TCP 443 allowed; public reachability now verified",
+  "limitations": [
+    "Production authenticated order flow not yet verified",
+    "Domain identity and ICP approval reported by user; provider account not inspected"
+  ],
+  "afterPreviewRetired": {
+    "httpsProductsStatus": 200,
+    "ipHttpRedirectStatus": 301,
+    "ipHttpRedirectLocation": "https://mall.leozlab.cn/products",
+    "passed": true
+  },
+  "services": {
+    "nginx": "active",
+    "backend": "active",
+    "certbotTimer": "active"
+  },
+  "listeners": {
+    "mysql": "127.0.0.1:3306",
+    "backend": "loopback 127.0.0.1:18080",
+    "nginxHttps": "0.0.0.0:443"
+  }
+}

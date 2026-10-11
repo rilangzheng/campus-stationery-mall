@@ -26,6 +26,10 @@
 
 见 [HTTPS 准备验证 JSON](evidence/cloud-https-preparation.json)。服务器端使用 loopback 连接且保持 mall.leozlab.cn 域名与正常 TLS 校验，共 11 项检查通过：页面和商品详情刷新、登录页面、分类及商品接口、缺失资源、匿名 me 拒绝、CSRF 接口和 HTTP 301 跳转。分类数 5、公开商品 total 16；会话 Cookie 含 Secure、HttpOnly、SameSite=Lax，未保存 Cookie 值或 CSRF token。
 
-从开发机公网访问 HTTPS 超时，未报告公网 HTTPS 通过。已确认 Nginx 监听 0.0.0.0:443，Ubuntu UFW inactive。已请求用户核对腾讯云轻量控制台防火墙 TCP 443、80 的允许来源；云防火墙配置尚未读取，不能把推测记作已确认原因。
+首次从开发机公网访问 HTTPS 超时。已确认 Nginx 监听 0.0.0.0:443，Ubuntu UFW inactive；用户随后确认控制台尚无 443 规则，按指引添加并反馈“已开放”。此后公网 HTTPS 实际连通，防火墙规则内容未由助手读取。
+
+开放后实际通过 13 项公网检查：正常证书链及域名校验、TLSv1.3、页面与刷新路由、商品接口、匿名身份拒绝、Secure/HttpOnly/SameSite=Lax Cookie、缺失资源、JS/CSS 缓存及 HTTP 301 跳转。证据见 [公网 HTTPS 验证 JSON](evidence/cloud-https-public.json)。未使用跳过证书验证的参数。
+
+验证后已将临时 IP 预览配置移入原备份目录的 preview.retired.conf，nginx -t 及重载成功。再次实际核对域名 HTTPS 商品页 200，IP HTTP 商品页 301 跳转至正式域名。三个服务 nginx、campus-stationery、certbot.timer 均 active，数据库和后端仍仅监听本机。
 
 当前未创建生产测试账号或订单，完整注册、登录、购物车、订单和管理员流程尚未进行实际 HTTPS 验收。
