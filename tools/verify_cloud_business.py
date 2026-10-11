@@ -6,19 +6,40 @@ import copy
 import datetime
 import http.cookiejar
 import json
+import os
 from pathlib import Path
+import re
 import secrets
 import subprocess
 import urllib.error
 import urllib.request
+import urllib.parse
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://mall.leozlab.cn"
-SSH = [r"C:\Windows\System32\OpenSSH\ssh.exe", "-i",
-       str(ROOT / ".local/ssh-cloud/campus-cloud-ed25519"),
-       "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
-       "-o", "StrictHostKeyChecking=yes", "ubuntu@<SERVER_IP>", "bash -s"]
+BASE = None
+SSH = None
+
+
+def load_config(environment=None):
+    """必须显式指定授权目标；配置错误在任何网络或数据库操作前终止。"""
+    env = os.environ if environment is None else environment
+    names = ('CAMPUS_VERIFY_BASE_URL', 'CAMPUS_VERIFY_SSH_TARGET', 'CAMPUS_VERIFY_SSH_KEY')
+    if any(not env.get(name) for name in names):
+        raise ValueError('请配置 CAMPUS_VERIFY_BASE_URL、CAMPUS_VERIFY_SSH_TARGET、CAMPUS_VERIFY_SSH_KEY')
+    base, target, key = (env[name] for name in names)
+    url = urllib.parse.urlsplit(base)
+    if (url.scheme != 'https' or not url.hostname or url.username is not None
+            or url.password is not None or url.path not in ('', '/') or url.query or url.fragment
+            or any(char.isspace() for char in base)):
+        raise ValueError('CAMPUS_VERIFY_BASE_URL 须为不含凭据、查询参数和路径的 HTTPS 站点地址')
+    if not re.fullmatch(r'[a-zA-Z_][a-zA-Z0-9_-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*', target):
+        raise ValueError('CAMPUS_VERIFY_SSH_TARGET 须为 用户名@主机 格式')
+    key_path = Path(key).expanduser().resolve()
+    if not key_path.is_file():
+        raise ValueError('CAMPUS_VERIFY_SSH_KEY 须指向本机已配置的密钥文件')
+    return base.rstrip('/'), ['ssh', '-i', str(key_path), '-o', 'IdentitiesOnly=yes',
+                             '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', target, 'bash -s']
 
 
 def remote(script):
@@ -79,6 +100,12 @@ class Client:
 
 
 def main():
+    global BASE, SSH
+    try:
+        BASE, SSH = load_config()
+    except (ValueError, OSError):
+        print('配置错误：请核对 CAMPUS_VERIFY_BASE_URL、CAMPUS_VERIFY_SSH_TARGET、CAMPUS_VERIFY_SSH_KEY；未执行云端操作')
+        return 2
     suffix = secrets.token_hex(4)
     names = ["cloud_" + suffix + role for role in ("a", "b", "m")]
     # 名称仅由本程序产生的 ASCII 字符构成，SQL 不接受外部输入。

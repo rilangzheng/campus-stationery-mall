@@ -47,8 +47,8 @@ mysql --default-character-set=utf8mb4 -h 127.0.0.1 -u root -p
 CREATE DATABASE campus_stationery
   CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE campus_stationery;
-SOURCE <PROJECT_ROOT>/database/001-schema.sql;
-SOURCE <PROJECT_ROOT>/database/002-demo-data.sql;
+SOURCE database/001-schema.sql;
+SOURCE database/002-demo-data.sql;
 SHOW TABLES;
 SELECT status, COUNT(*) FROM product GROUP BY status;
 SHOW CREATE TABLE orders;

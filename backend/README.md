@@ -21,7 +21,7 @@ Spring Boot 3.5与JDK 17的要求见[官方系统要求](https://docs.spring.io/
 
 ## 推荐本地使用步骤
 
-以下命令从项目根目录`<PROJECT_ROOT>`执行，需要java、mvn、mysql可用，mysqld与mysql在同一安装目录。
+以下命令从项目根目录执行，需要java、mvn、mysql可用，mysqld与mysql在同一安装目录。
 
 1. 构建、测试、验证启动（验证结束自动停止本次数据库与应用）：
 
@@ -68,7 +68,7 @@ $env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/campus_stationery?connectionTimeZone=
 $env:DB_USERNAME = 'stationery_app'
 # 在当前终端配置DB_PASSWORD，不写进公开文档或命令历史。
 $env:SPRING_PROFILES_ACTIVE = 'local'
-Set-Location <PROJECT_ROOT>/backend
+Set-Location backend
 mvn spring-boot:run
 ```
 

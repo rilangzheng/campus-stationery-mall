@@ -6,7 +6,7 @@
     "development machine",
     "cloud server"
   ],
-  "dnsAddress": "<SERVER_IP>",
+  "dnsAddress": "<服务器公网IP>",
   "source": "SSH execution and server loopback HTTPS with normal chain/hostname validation",
   "nginxConfigTest": "passed",
   "certbotTimer": "active",
@@ -107,5 +107,12 @@
   "retainedIpPreview": {
     "httpStatus": 200,
     "passed": true
+  },
+  "privacyRedaction": {
+    "date": "2026-10-11",
+    "fields": [
+      "dnsAddress"
+    ],
+    "note": "原始验收结果的正式IP已替换为占位符；验收时间与检查结果未更改"
   }
 }

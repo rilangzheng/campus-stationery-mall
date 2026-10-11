@@ -11,14 +11,14 @@
 在第一个 PowerShell 终端启动后端：
 
 ```powershell
-cd <PROJECT_ROOT>
+cd .
 python tools/dev_backend.py run
 ```
 
 在第二个终端启动前端：
 
 ```powershell
-cd <PROJECT_ROOT>\frontend
+cd frontend
 npm ci
 npm run dev
 ```

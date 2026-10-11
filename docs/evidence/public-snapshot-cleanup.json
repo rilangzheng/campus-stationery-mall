@@ -1,0 +1,37 @@
+{
+  "snapshotFiles": 287,
+  "privatePatternFindings": [],
+  "brokenMarkdownLinks": [],
+  "archiveFilesVerified": 34,
+  "demoLinkRetained": true,
+  "galleryImagesRetained": 4,
+  "historyRewritten": false,
+  "scope": "当前工作树及待提交文件；不是历史清理完成证明",
+  "date": "2026-10-11",
+  "baselineCommit": "01cf9364331d81e04152f06eaf21b1a578c65835",
+  "validation": {
+    "backend": {
+      "tests": 124,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 25
+    },
+    "frontend": {
+      "tests": 34,
+      "failures": 0,
+      "skipped": 0
+    },
+    "tools": {
+      "tests": 7,
+      "failures": 0,
+      "newConfigTests": 3,
+      "invalidConfigCases": 9
+    }
+  },
+  "archivedCourseFiles": 8,
+  "archivedEvidenceImages": 26,
+  "cloudBusinessRerun": false,
+  "productionDeploymentChanged": false,
+  "repositoryMadePublic": false
+}

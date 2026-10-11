@@ -10,3 +10,16 @@ backend/target/
 *.log
 frontend/node_modules/
 frontend/dist/
+
+# Original course materials contain private group contact images.
+/ch0.html
+/ch1.html
+/ch1_2.html
+/ch2.html
+/ex.html
+/mvc.html
+/vb.html
+/webserver.html
+
+# Historical screenshots are retained in the ignored local archive.
+/docs/evidence/*.png
