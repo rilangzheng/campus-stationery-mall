@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-11",
+  "baselineCommit": "0841acb2c73cb399e3f0b9c290c0cee327e431e1",
+  "remoteMainMatched": true,
+  "remoteHeads": 1,
+  "remoteTags": 0,
+  "trackedFiles": 316,
+  "reachableCommits": 52,
+  "uniqueHistoryBlobs": 513,
+  "externalImageVersions": 30,
+  "nonemptyImageExif": 0,
+  "currentMatchedFileCounts": {
+    "personal_handle": 3,
+    "course_contact": 19,
+    "workspace_path": 10,
+    "email": 22,
+    "password_literal": 12,
+    "production_ip": 4
+  },
+  "historyMatchedVersionCounts": {
+    "personal_handle": 22,
+    "course_contact": 45,
+    "workspace_path": 52,
+    "email": 35,
+    "password_literal": 18,
+    "production_ip": 6
+  },
+  "commitIdentityTypes": [
+    {
+      "nameRedacted": true,
+      "emailType": "github_noreply",
+      "commits": 52
+    }
+  ],
+  "confirmedFindings": [
+    "course_group_image_and_school_association",
+    "production_administrator_username",
+    "production_ip_and_ssh_target",
+    "local_workspace_paths",
+    "account_linked_commit_identity",
+    "realistic_format_test_phone_numbers"
+  ],
+  "confirmedLiveCredentialFindings": 0,
+  "repositoryMadePublic": false,
+  "historyRewritten": false,
+  "demoDomainRetained": true,
+  "limitations": [
+    "regex_scanning_is_not_a_secret_free_guarantee",
+    "not_all_embedded_images_reviewed",
+    "no_complete_image_ocr",
+    "github_resources_and_unreachable_objects_not_checked"
+  ]
+}
