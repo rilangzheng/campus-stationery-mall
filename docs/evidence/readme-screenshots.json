@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-10-11T07:19:18.353801+00:00",
+  "source": "当前本地应用真实浏览器全页截图",
+  "usesSyntheticDemoData": true,
+  "personalAccountUsed": false,
+  "credentialsIncluded": false,
+  "cleanupPassed": true,
+  "demoAccountCountAfter": 0,
+  "testStockRestored": true,
+  "productionDataModified": false,
+  "images": [
+    {
+      "path": "docs/screenshots/catalog.jpg",
+      "bytes": 113054,
+      "sha256": "244cfbfbbf2f86dc778b8b8581f81f8f20a5e9ba3b5be7bd3df4038a971f84d4",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/screenshots/cart.jpg",
+      "bytes": 67269,
+      "sha256": "3e8190cd838b8773ebf417329b9ae870337409da03e28b66dcb0a0fa442d79f9",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/screenshots/order.jpg",
+      "bytes": 66436,
+      "sha256": "da3714b84bdce0e5e9545e86c94eae95ca0dacce4caeeb8d7cb3b3393e4ff1bc",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/screenshots/statistics.jpg",
+      "bytes": 62952,
+      "sha256": "0e00f1e1fec55b9592a6773ddcfe7870ce152b642513e886328f94df254afb02",
+      "visuallyInspected": true
+    }
+  ]
+}

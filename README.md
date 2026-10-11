@@ -12,6 +12,31 @@
 
 可直接浏览、搜索商品；购物车和订单功能需要注册并登录顾客账号。支付为模拟支付，无真实扣款。管理功能需要管理员权限。
 
+## 页面预览
+
+以下为当前本地应用的真实截图，使用临时演示账号、虚构收货信息和模拟交易数据；截图中的账号已清理。
+
+**商品浏览与分类搜索**
+
+![商品列表](docs/screenshots/catalog.jpg)
+
+<details>
+<summary>查看更多：购物车、订单详情与销售统计</summary>
+
+**购物车与勾选结算**
+
+![购物车](docs/screenshots/cart.jpg)
+
+**订单状态与商品快照**
+
+![订单详情](docs/screenshots/order.jpg)
+
+**管理端销售统计**
+
+![销售统计](docs/screenshots/statistics.jpg)
+
+</details>
+
 ## 功能
 
 | 顾客端 | 管理端 |
