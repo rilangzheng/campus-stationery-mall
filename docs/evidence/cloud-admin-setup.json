@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-10-11T05:03:10.525233+00:00",
+  "operation": "用户指定正式账号设置管理员",
+  "matchedAccountBefore": true,
+  "previousRole": "CUSTOMER",
+  "updatedRows": 1,
+  "verifiedAdminAfter": true,
+  "verificationScope": "服务器数据库角色核对；用户重新登录后的界面待验收",
+  "credentialsReadOrChanged": false,
+  "passed": true
+}
