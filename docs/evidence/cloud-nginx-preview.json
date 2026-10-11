@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-11",
+  "source": "direct SSH and external HTTP from development machine",
+  "nginxConfigTest": "passed",
+  "nginxState": "active",
+  "localChecks": [
+    {
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/products",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/categories",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/products?page=1&size=1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/assets/missing.js",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/api/nonexistent",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "path": "/media/products/missing.png",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/.env",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "path": "/assets/index-BvuPNXKg.js",
+      "actualStatus": 200,
+      "cacheImmutable": true,
+      "passed": true
+    },
+    {
+      "path": "/assets/index-CEKG05Mr.css",
+      "actualStatus": 200,
+      "cacheImmutable": true,
+      "passed": true
+    }
+  ],
+  "externalChecks": [
+    {
+      "path": "/products",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/categories",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/products?page=1&size=1",
+      "httpStatus": 200,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "HTTP preview only; HTTPS not configured",
+    "Production login, checkout and payment not verified"
+  ]
+}
