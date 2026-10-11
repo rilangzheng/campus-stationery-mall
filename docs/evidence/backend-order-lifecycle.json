@@ -110,7 +110,7 @@
             "stock": 1,
             "status": "ON_SALE",
             "createdAt": "2026-10-09T10:14:00+08:00",
-            "updatedAt": "2026-10-10T15:06:54.417+08:00"
+            "updatedAt": "2026-10-11T15:42:48.109+08:00"
           },
           {
             "id": "113",
@@ -249,7 +249,7 @@
             "stock": 30,
             "status": "ON_SALE",
             "createdAt": "2026-10-09T10:05:00+08:00",
-            "updatedAt": "2026-10-10T15:06:55.326+08:00"
+            "updatedAt": "2026-10-11T15:42:48.728+08:00"
           },
           {
             "id": "103",
@@ -291,7 +291,7 @@
             "stock": 120,
             "status": "ON_SALE",
             "createdAt": "2026-10-09T10:01:00+08:00",
-            "updatedAt": "2026-10-10T15:06:55.326+08:00"
+            "updatedAt": "2026-10-11T15:42:48.728+08:00"
           }
         ],
         "total": 16,
@@ -332,7 +332,7 @@
             "stock": 30,
             "status": "ON_SALE",
             "createdAt": "2026-10-09T10:05:00+08:00",
-            "updatedAt": "2026-10-10T15:06:55.326+08:00"
+            "updatedAt": "2026-10-11T15:42:48.728+08:00"
           }
         ],
         "total": 2,
@@ -357,7 +357,7 @@
         "stock": 30,
         "status": "ON_SALE",
         "createdAt": "2026-10-09T10:05:00+08:00",
-        "updatedAt": "2026-10-10T15:06:55.326+08:00"
+        "updatedAt": "2026-10-11T15:42:48.728+08:00"
       },
       "passed": true
     },
@@ -547,7 +547,7 @@
     {
       "name": "replace cart quantity",
       "method": "PATCH",
-      "path": "/api/cart/items/1259",
+      "path": "/api/cart/items/1647",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -571,7 +571,7 @@
     {
       "name": "delete unavailable item",
       "method": "DELETE",
-      "path": "/api/cart/items/1260",
+      "path": "/api/cart/items/1648",
       "expectedStatus": 204,
       "actualStatus": 204,
       "passed": true
@@ -579,7 +579,7 @@
     {
       "name": "delete own item",
       "method": "DELETE",
-      "path": "/api/cart/items/1259",
+      "path": "/api/cart/items/1647",
       "expectedStatus": 204,
       "actualStatus": 204,
       "passed": true
@@ -619,7 +619,7 @@
     {
       "name": "read own persisted order",
       "method": "GET",
-      "path": "/api/orders/702",
+      "path": "/api/orders/980",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -643,7 +643,7 @@
     {
       "name": "anonymous cannot read order",
       "method": "GET",
-      "path": "/api/orders/702",
+      "path": "/api/orders/980",
       "expectedStatus": 401,
       "actualStatus": 401,
       "passed": true
@@ -659,7 +659,7 @@
     {
       "name": "mock payment records paidAt and MOCK",
       "method": "POST",
-      "path": "/api/orders/702/mock-payment",
+      "path": "/api/orders/980/mock-payment",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -667,7 +667,7 @@
     {
       "name": "repeat payment returns same result",
       "method": "POST",
-      "path": "/api/orders/702/mock-payment",
+      "path": "/api/orders/980/mock-payment",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -675,7 +675,7 @@
     {
       "name": "paid order cannot cancel",
       "method": "POST",
-      "path": "/api/orders/702/cancel",
+      "path": "/api/orders/980/cancel",
       "expectedStatus": 409,
       "actualStatus": 409,
       "passed": true
@@ -707,7 +707,7 @@
     {
       "name": "cancel pending order",
       "method": "POST",
-      "path": "/api/orders/703/cancel",
+      "path": "/api/orders/981/cancel",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -715,7 +715,7 @@
     {
       "name": "repeat cancellation returns same result",
       "method": "POST",
-      "path": "/api/orders/703/cancel",
+      "path": "/api/orders/981/cancel",
       "expectedStatus": 200,
       "actualStatus": 200,
       "passed": true
@@ -723,7 +723,7 @@
     {
       "name": "cancelled order cannot pay",
       "method": "POST",
-      "path": "/api/orders/703/mock-payment",
+      "path": "/api/orders/981/mock-payment",
       "expectedStatus": 409,
       "actualStatus": 409,
       "passed": true

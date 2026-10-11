@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-11",
+  "backend": {
+    "suites": 25,
+    "tests": 124,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTestsPassed": 34,
+  "frontendBuildPassed": true,
+  "toolsTestsPassed": 7,
+  "packagedLifecycleChecks": 60,
+  "packagedLifecycleHttpChecks": 57,
+  "additionalModuleHttpChecks": 40,
+  "browserGroups": [
+    {
+      "name": "桌面注册后要求登录",
+      "passed": true
+    },
+    {
+      "name": "桌面登录刷新恢复及中文搜索",
+      "passed": true
+    },
+    {
+      "name": "390px购物车修改数量为2并刷新合计25元",
+      "passed": true
+    },
+    {
+      "name": "390px结算空输入校验及下单25元",
+      "passed": true
+    },
+    {
+      "name": "390px模拟支付后待发货",
+      "passed": true
+    },
+    {
+      "name": "390px管理员发货生成待发送通知，统计1单25元2件",
+      "passed": true
+    },
+    {
+      "name": "390px分类新增编辑排序并删除临时分类",
+      "passed": true
+    },
+    {
+      "name": "桌面商品新增上传图片，编辑价格，上下架和实际删除",
+      "passed": true
+    },
+    {
+      "name": "桌面顾客确认收货并刷新保持已完成",
+      "passed": true
+    },
+    {
+      "name": "桌面历史订单已完成状态筛选",
+      "passed": true
+    },
+    {
+      "name": "桌面购物车移除后空状态",
+      "passed": true
+    },
+    {
+      "name": "桌面管理员实际取消待付款订单",
+      "passed": true
+    },
+    {
+      "name": "桌面管理员重试后已发送且尝试1次",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/acceptance/desktop-mail-retried.jpg",
+      "sha256": "1d07c6b64b079fe16ce2d2801c5a0fc21dbe6008188fa8d36f5ac713f011a07b",
+      "width": 1265,
+      "height": 1236
+    },
+    {
+      "path": "docs/acceptance/mobile-admin-shipped.jpg",
+      "sha256": "2d135779a8e0f76858b164f938570c1ccfc608554a182de229c5ef62b9b0e5a2",
+      "width": 375,
+      "height": 1620
+    },
+    {
+      "path": "docs/acceptance/mobile-cart-summary.jpg",
+      "sha256": "35fdcee25b35f5d4dfeb4bb7348494415b8b4c7838e6f6bf1151696478d79e5f",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "path": "docs/acceptance/mobile-cart.jpg",
+      "sha256": "9fbd15bed366ffc996c2683d4027d724d8041a9dff3e5f5ca41814497f067350",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "path": "docs/acceptance/mobile-checkout.jpg",
+      "sha256": "6e001020ef4109ee5aafaa87b7548d4faa748f76f837d0f8a7a6b78a680f3e7c",
+      "width": 375,
+      "height": 1412
+    }
+  ],
+  "localSmtpCapturePassed": true,
+  "isolatedRestorePassed": true,
+  "cloud": {
+    "serverServicesActive": true,
+    "serverLoopbackApiStatus": 200,
+    "serverDomainHttpsStatus": 200,
+    "agentExternalHttpsConnectionReset": true,
+    "userConfirmedProductPageAccessible": true,
+    "userNetworkTypeSpecified": false,
+    "cloudBusinessSuiteRerun": false
+  },
+  "qqRealMailboxReceivedVerified": false,
+  "productionBackupScriptRestoreVerified": false,
+  "gitConnectivityFsckExitCode": 0,
+  "historyRewritten": false,
+  "repositoryMadePublic": false,
+  "privateFixturesCleaned": true,
+  "scope": "本轮本地复验及明确区分的服务器与用户证据；非任意环境全面验收",
+  "currentSnapshotInspection": {
+    "snapshotFiles": 297,
+    "privatePatternFindings": [],
+    "brokenMarkdownLinks": [],
+    "archiveFilesVerified": 34,
+    "demoLinkRetained": true,
+    "galleryImagesRetained": 4,
+    "historyRewritten": false,
+    "scope": "当前工作树及待提交文件；不是历史清理完成证明"
+  }
+}

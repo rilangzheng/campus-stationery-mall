@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-11",
+  "scope": "本地专用MySQL的逻辑备份与隔离库恢复；不等同云端备份脚本执行或整机灾难恢复",
+  "tableCountsMatched": true,
+  "tables": 7,
+  "constraintCountsMatched": true,
+  "constraints": 30,
+  "restoredCompletedOrderMatched": true,
+  "imageArchiveHashMatched": true,
+  "sourceDatabaseOverwritten": false,
+  "backupArtifactsTracked": false,
+  "passed": true,
+  "temporaryRestoreDatabaseRemoved": true
+}

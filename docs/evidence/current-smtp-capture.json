@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-11",
+  "scope": "本机SMTP捕获，不是QQ邮箱真实收件",
+  "capturedMessages": 2,
+  "chineseShipmentContentChecked": true,
+  "retryResultObservedInBrowser": "SENT",
+  "retryAttemptsObservedInBrowser": 1,
+  "originalRecipientsOmitted": true,
+  "passed": true
+}

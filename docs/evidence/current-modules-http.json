@@ -1,0 +1,206 @@
+{
+  "date": "2026-10-11",
+  "scope": "actual packaged backend, private MySQL and loopback SMTP; SMTP scan set to 1 second for demo, failed fixture due times advanced through SQL; configured retry remains 60 seconds",
+  "checks": [
+    {
+      "name": "register",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create product",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create product",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create product",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "add cart",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create order",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "add cart",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create order",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "add cart",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create order",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "add cart",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "create order",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "admin cancellation",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "idempotent cancellation",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "restored stock",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "protected referenced product",
+      "status": 409,
+      "passed": true
+    },
+    {
+      "name": "cart on disposable product",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "delete clears cart",
+      "status": 204,
+      "passed": true
+    },
+    {
+      "name": "cart after delete",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "deleted publicly absent",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "name": "mock payment",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "mock payment",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "cannot cancel paid",
+      "status": 409,
+      "passed": true
+    },
+    {
+      "name": "ship success",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP success",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP success",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP success",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "ship temporary SMTP failure",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "read SMTP attempt",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "sales paid-date",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "guest statistics denied",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "name": "customer statistics denied",
+      "status": 403,
+      "passed": true
+    }
+  ]
+}
