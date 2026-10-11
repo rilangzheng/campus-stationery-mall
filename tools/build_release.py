@@ -11,6 +11,7 @@ FIXED={
  'deploy/nginx.conf.example':'deploy/nginx.conf.example',
  'deploy/campus-stationery.service':'deploy/campus-stationery.service',
  'deploy/backup.sh':'deploy/backup.sh',
+ 'deploy/certbot-nginx-renew-hook.sh':'deploy/certbot-nginx-renew-hook.sh',
  'database/001-schema.sql':'database/001-schema.sql',
  'database/002-demo-data.sql':'database/002-demo-data.sql',
  'docs/33-部署准备与上线操作.md':'docs/33-部署准备与上线操作.md',

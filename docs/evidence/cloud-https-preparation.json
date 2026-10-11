@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-11",
+  "domain": "mall.leozlab.cn",
+  "certificateExpiresUtc": "2027-01-09T03:43:34Z",
+  "dnsCheckedFrom": [
+    "development machine",
+    "cloud server"
+  ],
+  "dnsAddress": "<SERVER_IP>",
+  "source": "SSH execution and server loopback HTTPS with normal chain/hostname validation",
+  "nginxConfigTest": "passed",
+  "certbotTimer": "active",
+  "serverHttpsChecks": [
+    {
+      "path": "/products",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/categories",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "count": 5
+    },
+    {
+      "path": "/api/products?page=1&size=1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "total": 16
+    },
+    {
+      "path": "/api/products/105",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "path": "/assets/missing.js",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/media/products/missing.png",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true,
+      "cookieAttributes": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "name": "HTTP to HTTPS redirect",
+      "actualStatus": 301,
+      "passed": true
+    }
+  ],
+  "publicHttps": "development machine connection timed out on port 443; provider inbound rules pending user check",
+  "renewalDryRun": "passed on one bounded retry; deploy hook executed successfully; first attempt secondary-validation connection timeout",
+  "identityAndIcpStatus": "reported approved by user; provider account not inspected",
+  "limitations": [
+    "Public HTTPS not verified",
+    "Production authenticated order flow not verified"
+  ],
+  "certificateIssuer": "Let's Encrypt YE2",
+  "certbotVersion": "2.9.0",
+  "renewalHook": "nginx config verification then reload after successful renewal",
+  "publicPortChecks": [
+    {
+      "port": 80,
+      "result": "reachable"
+    },
+    {
+      "port": 443,
+      "result": "TimeoutError"
+    }
+  ],
+  "retainedIpPreview": {
+    "httpStatus": 200,
+    "passed": true
+  }
+}
