@@ -26,5 +26,17 @@
   "serverHttpsCsrfStatus": 200,
   "userConfirmedIcpAndTencentAccessApproved": true,
   "platformBlockReasonIndependentlyVerified": false,
-  "credentialsOrPersonalContactRecorded": false
+  "credentialsOrPersonalContactRecorded": false,
+  "uiRecheck": {
+    "searchTerm": "书签",
+    "searchResultCount": 1,
+    "anonymousLoginAndRegisterLinksVisible": true,
+    "registerPageNavigationPassed": true,
+    "syntheticRegistrationSubmissions": 2,
+    "registrationResult": "CONNECTION_FAILED",
+    "absenceVerifiedBeforeRetry": true,
+    "plannedAccountsAfterRecheck": 0,
+    "smtpDisabledConfirmed": true,
+    "completeBusinessFlowPassed": false
+  }
 }
