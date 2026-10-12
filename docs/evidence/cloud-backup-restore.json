@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-12",
+  "scope": "真实Linux备份脚本执行及随机隔离数据库与图片恢复",
+  "backupScriptSha256": "07105b5d8ff1f33f2ea4a776029a5a115469630f89a1590963fe9307d72fd218",
+  "backupChecksumVerified": true,
+  "productionDatabaseOverwritten": false,
+  "credentialsAndDatabaseContentsOmitted": true,
+  "tablesMatched": 7,
+  "constraintDefinitionsMatched": true,
+  "restoredImageFiles": 1,
+  "allImageHashesMatched": true,
+  "serviceActiveAfterBackup": true,
+  "loopbackApiStatus": 200,
+  "passed": true,
+  "isolatedDatabaseRemoved": true,
+  "temporaryRestoredImagesRemoved": true,
+  "preexistingImageFiles": 0,
+  "syntheticImageProbeFiles": 1,
+  "syntheticImageProbeRemoved": true,
+  "readinessCheckWaitedForStartup": true
+}
