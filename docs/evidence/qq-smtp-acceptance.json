@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-12",
+  "scope": "本机隔离数据库、真实QQ SMTP、项目Java邮件发送；仅授权一次发送尝试",
+  "realMailboxReceiptConfirmed": true,
+  "recipientAndCredentialsOmitted": true,
+  "automaticRetryDuringAcceptance": false,
+  "productionConfigurationChanged": false,
+  "notificationStatus": "SENT",
+  "sendAttempts": 1,
+  "smtpAccepted": true,
+  "exactlyOneShipmentTask": true,
+  "checks": [
+    {
+      "path": "/api/categories",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/register",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/register",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/cart/items",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "path": "/api/orders",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "path": "/api/orders/1/mock-payment",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/admin/orders/1/ship",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "sentTimestampRecorded": true,
+  "isolatedDatabaseRemoved": true,
+  "chineseBodyConfirmedByUser": true,
+  "receiptEvidenceSource": "用户在对话中确认已收到且中文正文正常",
+  "privateMysqlStopped": true
+}

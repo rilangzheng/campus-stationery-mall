@@ -23,3 +23,15 @@ frontend/dist/
 
 # Historical screenshots are retained in the ignored local archive.
 /docs/evidence/*.png
+
+/AGENTS.md
+
+/docs/ai-usage.md
+
+/.agents/
+
+/.codex/
+
+/CLAUDE.md
+
+/GEMINI.md
