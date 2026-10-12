@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-12",
+  "reachableCommits": 58,
+  "reachableBlobsScanned": 519,
+  "imageBlobsRetained": 9,
+  "specifiedPrivacyRuleHits": 0,
+  "forbiddenHistoryPaths": 0,
+  "originalCommitTimestampsPreserved": true,
+  "authorAndCommitterGeneralized": true,
+  "demoDomainRetained": true,
+  "originalHistoryBackedUpLocally": true,
+  "scope": "过滤副本全部可达引用；不含平台缓存、他人克隆、原私有备份及reflog",
+  "remoteBranchUpdated": true,
+  "latestTreeUnchanged": true,
+  "repositoryPublic": false,
+  "githubResourceCounts": {
+    "issuesAndPullRequests": 0,
+    "releases": 0,
+    "artifacts": 0,
+    "workflowRuns": 0,
+    "branches": 1,
+    "tags": 0
+  },
+  "browserPageFlowVerified": false
+}
