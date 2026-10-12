@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-12",
+  "scope": "重启后内置浏览器实际DOM、原生截图及刷新登录状态操作",
+  "catalogDomRead": true,
+  "nativeScreenshotSaved": true,
+  "refreshLoginClicked": true,
+  "loginRecoveryResult": "CONNECTION_FAILED",
+  "newRegisterPageResult": "ERR_CONNECTION_CLOSED",
+  "serverHttpsAuthMeStatus": 401,
+  "backendActive": true,
+  "nginxActive": true,
+  "plannedUiAccountsPresent": 0,
+  "businessPageFlowPassed": false,
+  "cdpDiagnosticsPerformed": false,
+  "credentialsOrPersonalContactRecorded": false
+}
