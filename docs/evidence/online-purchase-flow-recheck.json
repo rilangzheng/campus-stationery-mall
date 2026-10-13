@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-13",
+  "scope": "online_browser_purchase_lifecycle",
+  "allOnlinePagesPassed": false,
+  "browserVerified": [
+    "register",
+    "customer_login",
+    "product_detail",
+    "cart_add",
+    "cart_quantity_update",
+    "checkout",
+    "mock_payment",
+    "admin_order_ship",
+    "sales_statistics",
+    "admin_logout_gate",
+    "customer_confirm_receipt",
+    "customer_logout"
+  ],
+  "order": {
+    "statusBeforeCleanup": "COMPLETED",
+    "quantity": 2,
+    "unitPrice": "3.00",
+    "total": "6.00"
+  },
+  "mail": {
+    "smtpEnabled": false,
+    "notificationStatusBeforeCleanup": "PENDING",
+    "attempts": 0
+  },
+  "cleanup": {
+    "completed": true,
+    "stockBeforeOrder": 70,
+    "stockBeforeCleanup": 68,
+    "stockAfterCleanup": 70,
+    "remainingScopedAccounts": 0,
+    "remainingTestOrders": 0,
+    "remainingTestOrderItems": 0,
+    "remainingTestNotifications": 0
+  },
+  "limitations": [
+    "Intermittent connection warning remained during successful purchase steps",
+    "All admin CRUD and negative UI branches were not covered"
+  ],
+  "screenshots": [
+    "../acceptance/online-mock-payment-success.png",
+    "../acceptance/online-admin-logout-access-gate.png",
+    "../acceptance/online-order-completed.png"
+  ]
+}
