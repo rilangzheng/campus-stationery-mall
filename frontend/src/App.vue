@@ -3,6 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { auth } from './stores/auth.js'
 const router=useRouter(), logoutError=ref('')
+watch(()=>auth.state.user,()=>{logoutError.value=''})
 watch(()=>auth.state.user?.id,(id,previous)=>{
   if(previous&&previous!==id){try{window.sessionStorage.removeItem('stationery.checkout.'+previous)}catch{}}
 })
@@ -11,7 +12,10 @@ async function logout() {
   try {await auth.logout();await router.replace('/products')}
   catch(e) {logoutError.value=e.code==='CSRF_INVALID'?'请求校验已刷新，请再次点击退出。':e.message}
 }
-function refreshIdentity() {auth.initialize()}
+function refreshIdentity() {
+  logoutError.value=''
+  return auth.initialize()
+}
 onMounted(()=>{auth.initialize();window.addEventListener('focus',refreshIdentity)})
 onBeforeUnmount(()=>window.removeEventListener('focus',refreshIdentity))
 </script>
