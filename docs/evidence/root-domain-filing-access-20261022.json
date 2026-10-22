@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-22",
+  "sourceCommit": "f610818",
+  "dns": {
+    "rootPointsToExpectedInstance": true,
+    "wwwPointsToExpectedInstance": true,
+    "mallPointsToExpectedInstance": true
+  },
+  "publicHttpChecks": [
+    {
+      "url": "http://leozlab.cn/",
+      "exit": 0,
+      "result": "200|https://leozlab.cn/",
+      "homepageAndFilingVerified": true
+    },
+    {
+      "url": "https://leozlab.cn/",
+      "exit": 0,
+      "result": "200|https://leozlab.cn/",
+      "homepageAndFilingVerified": true
+    },
+    {
+      "url": "http://www.leozlab.cn/",
+      "exit": 0,
+      "result": "200|https://leozlab.cn/",
+      "homepageAndFilingVerified": true
+    },
+    {
+      "url": "https://www.leozlab.cn/",
+      "exit": 0,
+      "result": "200|https://leozlab.cn/",
+      "homepageAndFilingVerified": true
+    },
+    {
+      "url": "https://mall.leozlab.cn/products",
+      "exit": 0,
+      "result": "200|https://mall.leozlab.cn/products"
+    }
+  ],
+  "certificate": {
+    "rootAndWwwCovered": true,
+    "expiresOn": "2027-01-20",
+    "defaultTlsValidationRetained": true,
+    "renewalTimerActive": true,
+    "reloadHookExecutable": true,
+    "renewalDryRunPassed": true
+  },
+  "filingFooter": {
+    "homepageResponseVerified": true,
+    "mallConfiguredBuildHashVerified": true,
+    "miitLinkVerified": true,
+    "actualRecordStoredOutsideGit": true,
+    "policeRecordNotFabricated": true
+  },
+  "tests": {
+    "frontendPassed": 37,
+    "build": "passed",
+    "nginxSyntax": "passed"
+  },
+  "confirmation": {
+    "mobileCellularAccess": "user-confirmed",
+    "policeApplicationHomepageMatches": "user-confirmed",
+    "automatedBrowserDomAndScreenshot": "not verified; control tab still reports old connection error"
+  },
+  "platformChanges": {
+    "icpInformationChanged": false,
+    "policeApplicationResubmitted": false
+  },
+  "businessDataChanged": false
+}
