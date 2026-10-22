@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-22",
+  "scope": "online visual alignment and selected page workflows",
+  "frontendTests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "build": "passed",
+  "browserPassed": [
+    "register",
+    "customer_login_logout",
+    "temporary_admin_login_logout",
+    "product_catalog_detail",
+    "cart_add_remove_empty",
+    "category_create_edit_reference_guard_delete",
+    "product_image_upload_preview_save",
+    "product_create_edit_publish_unpublish_search_delete",
+    "admin_orders_empty_state",
+    "statistics_empty_state",
+    "checkout_create_pending_order",
+    "customer_order_cancel",
+    "customer_order_status_filter"
+  ],
+  "order": {
+    "amount": "3.00",
+    "statusBeforeCleanup": "CANCELLED",
+    "stockBefore": 70,
+    "stockAfterCreate": 69,
+    "stockAfterCancel": 70
+  },
+  "cleanup": {
+    "verified": true,
+    "categoryCount": 5,
+    "productCount": 18,
+    "originalStock": 70,
+    "remainingTestAccounts": 0,
+    "remainingTestOrders": 0,
+    "remainingTestOrderItems": 0,
+    "remainingTestNotifications": 0,
+    "uploadedTestImageRemoved": true,
+    "smtpEnabled": false
+  },
+  "limitations": [
+    "Mock payment, shipping and receipt confirmation were verified in an earlier dated run and not repeated here",
+    "No exhaustive concurrency or permission-negative testing in this visual run",
+    "One upload control delay and one screenshot timeout; state checked before continuing"
+  ],
+  "screenshots": [
+    "../acceptance/visual-cart-20261022.png",
+    "../acceptance/visual-admin-product-20261022.png",
+    "../acceptance/visual-statistics-20261022.png"
+  ]
+}
