@@ -100,3 +100,6 @@ h1 { font-size: 30px; line-height: 1.3; letter-spacing: -.5px; }
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { transition: none!important; scroll-behavior: auto!important; }
 }
+
+.footer-legal { padding-top: 0; padding-bottom: 20px; text-align: center; font-size: 12px; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }

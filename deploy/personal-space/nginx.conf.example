@@ -1,0 +1,31 @@
+# Root and www hosts; keep the existing mall virtual host separate.
+server {
+    listen 80;
+    server_name __ROOT_DOMAIN__ www.__ROOT_DOMAIN__;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { return 301 https://__ROOT_DOMAIN__$request_uri; }
+}
+server {
+    listen 443 ssl;
+    server_name www.__ROOT_DOMAIN__;
+    ssl_certificate /etc/letsencrypt/live/__ROOT_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/__ROOT_DOMAIN__/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    return 301 https://__ROOT_DOMAIN__$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name __ROOT_DOMAIN__;
+    ssl_certificate /etc/letsencrypt/live/__ROOT_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/__ROOT_DOMAIN__/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /opt/personal-space/current;
+    index index.html;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    location ~ /\. { deny all; }
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+}

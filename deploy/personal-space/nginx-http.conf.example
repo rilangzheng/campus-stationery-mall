@@ -1,0 +1,9 @@
+# Temporary HTTP host for ACME validation; replace __ROOT_DOMAIN__ before use.
+server {
+    listen 80;
+    server_name __ROOT_DOMAIN__ www.__ROOT_DOMAIN__;
+    root /opt/personal-space/current;
+    index index.html;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { try_files $uri $uri/ =404; }
+}

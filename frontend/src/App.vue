@@ -3,6 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { auth } from './stores/auth.js'
 const router=useRouter(), logoutError=ref('')
+const icpRecord=import.meta.env?.VITE_ICP_RECORD || ''
 watch(()=>auth.state.user,()=>{logoutError.value=''})
 watch(()=>auth.state.user?.id,(id,previous)=>{
   if(previous&&previous!==id){try{window.sessionStorage.removeItem('stationery.checkout.'+previous)}catch{}}
@@ -24,5 +25,5 @@ onBeforeUnmount(()=>window.removeEventListener('focus',refreshIdentity))
   <div v-if="auth.state.error || logoutError" class="shell auth-warning" role="alert">{{ logoutError || auth.state.error }} <button class="text-button" @click="refreshIdentity">刷新登录状态</button></div>
   <nav class="shell shop-nav" aria-label="商城导航"><RouterLink to="/products">商品目录</RouterLink><template v-if="!auth.state.user || auth.state.user.role==='CUSTOMER'"><RouterLink to="/cart">我的购物车</RouterLink><RouterLink to="/orders">我的订单</RouterLink></template><template v-if="auth.state.user?.role==='ADMIN'"><RouterLink to="/admin/categories">分类管理</RouterLink><RouterLink to="/admin/products">商品管理</RouterLink><RouterLink to="/admin/orders">订单管理</RouterLink><RouterLink to="/admin/statistics">销售统计</RouterLink></template></nav>
   <main class="shell"><RouterView /></main>
-  <footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand">青禾 <span>校园文具与学习用品</span></span><span>把灵感，写进日常。</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand">青禾 <span>校园文具与学习用品</span></span><span>把灵感，写进日常。</span></div><div v-if="icpRecord" class="shell footer-legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{icpRecord}}</a></div></footer>
 </template>
