@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-22",
+  "auditedBaseCommit": "b4c284d975a36af8331b0e454d0f3a45e69b4f69",
+  "scope": {
+    "workingTree": true,
+    "allLocallyReachableRefs": true,
+    "commitMessages": true,
+    "imageMetadata": true,
+    "remoteBranchesAndTags": true,
+    "excluded": [
+      "platform caches and deleted remote objects",
+      "other clones",
+      "local reflogs and ignored private archives"
+    ]
+  },
+  "counts": {
+    "workingTreeFilesAtScan": 321,
+    "mainCommitsAtScan": 68,
+    "reachableBlobsScanned": 559,
+    "uniqueImageContents": 18
+  },
+  "results": {
+    "unresolvedPrivacyRuleFindings": 0,
+    "forbiddenHistoryPaths": 0,
+    "imageMetadataFindings": 0,
+    "nonExampleEmailCandidates": 0,
+    "reviewedSyntheticCredentialUrlMatches": 2,
+    "mainIdentityGeneralized": true,
+    "ignoreChecksPassed": true,
+    "readmeImageLinksValid": true,
+    "remoteBranchCount": 1,
+    "remoteTagCount": 0,
+    "remoteVisibility": "private",
+    "releaseToolTestsPassed": 7
+  },
+  "licenseFilePresent": false,
+  "repositoryVisibilityChanged": false,
+  "conclusion": "No unresolved findings within the defined rules and reviewed scope; this is not a guarantee about excluded copies or every possible sensitive value."
+}
