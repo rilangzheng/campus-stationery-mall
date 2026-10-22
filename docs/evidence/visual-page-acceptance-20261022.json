@@ -48,6 +48,15 @@
   "screenshots": [
     "../acceptance/visual-cart-20261022.png",
     "../acceptance/visual-admin-product-20261022.png",
-    "../acceptance/visual-statistics-20261022.png"
-  ]
+    "../acceptance/visual-statistics-20261022.png",
+    "../acceptance/visual-catalog-20261022.png"
+  ],
+  "deployment": {
+    "frontendCommit": "39cd5bc",
+    "testedBuildHashMatched": true,
+    "backendActive": true,
+    "nginxActive": true,
+    "catalogVisibleProducts": 16,
+    "finalBrowserReloadPassed": true
+  }
 }
