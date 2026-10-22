@@ -34,7 +34,7 @@ async function submit() {
 <template>
   <section class="auth-panel">
     <span class="eyebrow">青禾校园商城</span><h1>{{ registering ? '创建你的账号' : '欢迎回来' }}</h1>
-    <p class="auth-intro">{{ registering ? '注册后登录，继续你的校园学习日常。' : '登录后查看你的账户状态。' }}</p>
+    <p class="auth-intro">{{ registering ? '创建账号，收藏你的日常好物。' : '登录后管理购物车，查看订单进度。' }}</p>
     <div v-if="auth.state.user" class="auth-signed"><p>你已登录为 {{ auth.state.user.username }}。</p><RouterLink class="text-button" to="/products">前往商品列表 →</RouterLink></div>
     <form v-else novalidate @submit.prevent="submit">
       <p v-if="!registering && route.query.registered==='1'" class="success-message" role="status">注册成功，请使用刚创建的账号登录。</p>

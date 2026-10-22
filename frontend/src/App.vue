@@ -24,5 +24,5 @@ onBeforeUnmount(()=>window.removeEventListener('focus',refreshIdentity))
   <div v-if="auth.state.error || logoutError" class="shell auth-warning" role="alert">{{ logoutError || auth.state.error }} <button class="text-button" @click="refreshIdentity">刷新登录状态</button></div>
   <nav class="shell shop-nav" aria-label="商城导航"><RouterLink to="/products">商品目录</RouterLink><template v-if="!auth.state.user || auth.state.user.role==='CUSTOMER'"><RouterLink to="/cart">我的购物车</RouterLink><RouterLink to="/orders">我的订单</RouterLink></template><template v-if="auth.state.user?.role==='ADMIN'"><RouterLink to="/admin/categories">分类管理</RouterLink><RouterLink to="/admin/products">商品管理</RouterLink><RouterLink to="/admin/orders">订单管理</RouterLink><RouterLink to="/admin/statistics">销售统计</RouterLink></template></nav>
   <main class="shell"><RouterView /></main>
-  <footer class="shell">青禾校园商城 · 网络架构设计开发课程项目</footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand">青禾 <span>校园文具与学习用品</span></span><span>把灵感，写进日常。</span></div></footer>
 </template>
