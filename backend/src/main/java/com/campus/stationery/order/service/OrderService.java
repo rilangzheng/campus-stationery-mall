@@ -10,6 +10,7 @@ import com.campus.stationery.order.model.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.Validator;
 import java.math.BigDecimal;
+import java.net.URI;
 import java.security.*;
 import java.time.*;
 import java.util.*;
@@ -28,8 +29,29 @@ public class OrderService {
     private final ObjectMapper json;
     private final Validator validator;
     private final boolean mockEnabled;
-    public OrderService(OrderMapper mapper,Clock clock,ObjectMapper json,Validator validator,@Value("${payment.mode:disabled}") String paymentMode) {
-        this.mapper=mapper;this.clock=clock;this.json=json;this.validator=validator;this.mockEnabled="mock".equals(paymentMode);
+    private final String publicSiteOrigin;
+
+    public OrderService(OrderMapper mapper, Clock clock, ObjectMapper json, Validator validator,
+                        @Value("${payment.mode:disabled}") String paymentMode,
+                        @Value("${notifications.public-site-url:}") String publicSiteUrl) {
+        this.mapper = mapper;
+        this.clock = clock;
+        this.json = json;
+        this.validator = validator;
+        this.mockEnabled = "mock".equals(paymentMode);
+        this.publicSiteOrigin = publicSiteOrigin(publicSiteUrl);
+    }
+
+    private static String publicSiteOrigin(String configuredUrl) {
+        String origin = configuredUrl.strip();
+        if (origin.isEmpty()) return "";
+        URI uri = URI.create(origin);
+        if (!("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme()))
+                || uri.getHost() == null || uri.getRawUserInfo() != null || uri.getRawQuery() != null
+                || uri.getRawFragment() != null || !(uri.getRawPath().isEmpty() || "/".equals(uri.getRawPath()))) {
+            throw new IllegalArgumentException("PUBLIC_SITE_URL 必须为商城的 HTTP 或 HTTPS 站点地址");
+        }
+        return origin.endsWith("/") ? origin.substring(0, origin.length() - 1) : origin;
     }
     public record CreateResult(boolean created,OrderDetail order) {}
     // RC避免“尚不存在的幂等键”间隙锁与商品锁构成循环等待；显式行锁仍保留。
@@ -142,7 +164,13 @@ public class OrderService {
         var now=LocalDateTime.now(clock).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
         if(mapper.markShipped(id,now)!=1)throw invalidState();
         String summary=mapper.items(id).stream().map(i->i.productName+"（"+i.specification+"）×"+i.quantity).collect(java.util.stream.Collectors.joining("\n"));
-        mapper.insertShipment(row,now,"您的订单 "+row.orderNo+" 已发货。\n商品：\n"+summary+"\n发货时间："+now+"（北京时间）\n请登录校园商城，在我的订单中查询详情。");
+        String orderEntry = publicSiteOrigin.isEmpty()
+                ? "请登录校园商城，在「我的订单」中打开该订单。"
+                : "订单详情：" + publicSiteOrigin + "/orders/" + id + "\n打开链接后请登录下单账号。";
+        String body = "您的订单 " + row.orderNo + " 已发货。\n商品：\n" + summary
+                + "\n发货时间：" + now + "（北京时间）\n\n" + orderEntry
+                + "\n收到商品后，请在订单详情页点击「确认收货」。";
+        mapper.insertShipment(row, now, body);
         row.status="SHIPPED";row.shippedAt=now;row.updatedAt=now;
         return adminResponse(row);
     }

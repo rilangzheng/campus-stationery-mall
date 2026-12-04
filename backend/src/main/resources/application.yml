@@ -61,3 +61,4 @@ notifications:
   enabled: ${SMTP_ENABLED:false}
   from: ${SMTP_FROM:campus@example.test}
   scan-ms: ${NOTIFICATION_SCAN_MS:30000}
+  public-site-url: ${PUBLIC_SITE_URL:}
