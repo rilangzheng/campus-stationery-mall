@@ -4,6 +4,7 @@
 
 - `001-schema.sql`：7张表的完整DDL，字段说明见[数据库设计](../docs/03-数据库设计.md)。
 - `002-demo-data.sql`：5个分类、18件商品，包含缺货和下架场景。
+- `003-customer-product-views.sql`：新增顾客浏览记录表。基础 DDL 导入后执行一次，已有数据库升级时只执行此迁移。脚本可重复执行。
 - `verify_constraints.py`：只用Python标准库和已安装的MySQL程序，在独立实例中建库并验证。
 - [首次验证报告](../docs/05-数据库验证报告.md)：实际结果、证据和验证范围。
 
@@ -49,6 +50,7 @@ CREATE DATABASE campus_stationery
 USE campus_stationery;
 SOURCE database/001-schema.sql;
 SOURCE database/002-demo-data.sql;
+SOURCE database/003-customer-product-views.sql;
 SHOW TABLES;
 SELECT status, COUNT(*) FROM product GROUP BY status;
 SHOW CREATE TABLE orders;

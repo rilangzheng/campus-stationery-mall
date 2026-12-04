@@ -142,6 +142,9 @@ def main():
             raise
     if not check_instance():
         raise RuntimeError("Private instance could not be verified")
+    migration = (ROOT / "database/003-customer-product-views.sql").read_text(encoding="utf-8")
+    for database in ("campus_stationery", "campus_stationery_test"):
+        checked_sql(f"USE {database};\n" + migration, timeout=30)
     print(f"Private MySQL ready on 127.0.0.1:{cfg['port']}; schema and demo data preserved.", flush=True)
     if args.command == "prepare":
         return

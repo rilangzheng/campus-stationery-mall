@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.stationery.customer.CustomerActivityMapper">
+  <insert id="recordView">
+    INSERT INTO customer_product_view (customer_id, product_id, product_name, viewed_at)
+    SELECT #{customerId}, id, name, #{viewedAt}
+    FROM product WHERE id = #{productId} AND status = 'ON_SALE'
+  </insert>
+  <sql id="customerFilter">
+    WHERE role = 'CUSTOMER'
+    <if test="pattern != null">AND username LIKE #{pattern} ESCAPE '!'</if>
+  </sql>
+  <select id="countCustomers" resultType="long">
+    SELECT COUNT(*) FROM app_user <include refid="customerFilter"/>
+  </select>
+  <select id="customers" resultType="com.campus.stationery.customer.CustomerActivityMapper$CustomerRow">
+    SELECT id, username, created_at FROM app_user <include refid="customerFilter"/>
+    ORDER BY created_at DESC, id DESC LIMIT #{size} OFFSET #{offset}
+  </select>
+  <select id="customer" resultType="com.campus.stationery.customer.CustomerActivityMapper$CustomerRow">
+    SELECT id, username, created_at FROM app_user WHERE id = #{id} AND role = 'CUSTOMER'
+  </select>
+  <select id="countViews" resultType="long">
+    SELECT COUNT(*) FROM customer_product_view WHERE customer_id = #{id}
+  </select>
+  <select id="views" resultType="com.campus.stationery.customer.CustomerActivityMapper$ProductViewRow">
+    SELECT id, product_id, product_name, viewed_at FROM customer_product_view WHERE customer_id = #{id}
+    ORDER BY viewed_at DESC, id DESC LIMIT #{size} OFFSET #{offset}
+  </select>
+  <select id="countPurchases" resultType="long">
+    SELECT COUNT(*) FROM orders WHERE user_id = #{id} AND paid_at IS NOT NULL
+  </select>
+  <select id="purchases" resultType="com.campus.stationery.customer.CustomerActivityMapper$PurchaseRow">
+    SELECT id AS order_id, order_no, status, total_amount, paid_at
+    FROM orders WHERE user_id = #{id} AND paid_at IS NOT NULL
+    ORDER BY paid_at DESC, id DESC LIMIT #{size} OFFSET #{offset}
+  </select>
+</mapper>
