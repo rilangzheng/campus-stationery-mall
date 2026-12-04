@@ -27,6 +27,16 @@ async function load() {
   finally {if (!controller.signal.aborted) loading.value = false}
 }
 watch(()=>route.params.id, load, {immediate:true})
+
+let recordedProduct, recordedCustomer
+watch([product, () => auth.state.user?.id, () => auth.state.user?.role], ([detail, customerId, role]) => {
+  if (!detail || role !== 'CUSTOMER' || !customerId) return
+  if (detail === recordedProduct && customerId === recordedCustomer) return
+  recordedProduct = detail
+  recordedCustomer = customerId
+  // 商品详情已成功展示。活动请求失败时不影响浏览，也不自动重复提交。
+  auth.recordProductView(detail.id).catch(() => {})
+})
 onBeforeUnmount(()=>current?.abort())
 </script>
 <template>

@@ -46,6 +46,13 @@ export function createAuthStore(send = request) {
     catch(e) {if (e.status !== 401) throw e}
     state.user = null; await refreshAfterChange()
   }
-  return {state:readonly(state), initialize, register, login, logout, mutate:write}
+  async function recordProductView(productId) {
+    const customerId = state.user?.id
+    if (initializing) await initializing
+    if (!token || state.user?.role !== 'CUSTOMER' || state.user.id !== customerId) return
+    // 浏览记录与购物车等交互独立，后台请求不占用提交锁。
+    await send('/api/customer-activity/product-views/' + encodeURIComponent(productId), { method: 'POST', token })
+  }
+  return {state:readonly(state), initialize, register, login, logout, mutate:write, recordProductView}
 }
 export const auth = createAuthStore()
