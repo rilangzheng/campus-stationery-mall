@@ -177,3 +177,7 @@ npm --prefix frontend run build
 - [接口契约](docs/04-接口文档.md)
 - [商品演示数据](docs/06-商品演示数据说明.md)
 - [后端目录结构](docs/07-后端文件架构.md)
+
+## 许可证
+
+本项目源码采用 [MIT 许可证](LICENSE)。第三方依赖适用其各自的许可证。
